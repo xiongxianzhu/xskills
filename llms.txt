@@ -1,15 +1,15 @@
 # xskills
 
-> 个人维护的 Agent Skills 与提示词集合：25 个可安装 Skill 位于 `skills/`（另含 1 个内部模板，按领域分扁平与 catalog 两类布局），按需使用的 Prompt 位于 `prompts/`，配合 `npx skills` CLI 安装 Skill 到 Cursor、Claude Code 等智能体全局目录。
+> 个人维护的 Agent Skills 与提示词集合：26 个可安装 Skill 位于 `skills/`（另含 1 个内部模板，按领域分扁平与 catalog 两类布局），按需使用的 Prompt 位于 `prompts/`，配合 `npx skills` CLI 安装 Skill 到 Cursor、Claude Code 等智能体全局目录。
 
 本仓库**不含应用业务代码**。Skill 以 **`SKILL.md` 入口**与 **references/** 为主；提示词为普通 Markdown，手动复制使用。入口说明见 [README](README.md)。
 
 ## Documentation
 
-- [README](README.md): 仓库说明、Skill 目录约定、安装方式、本仓库 25 个可安装技能、贡献入口与 `LICENSE`
+- [README](README.md): 仓库说明、Skill 目录约定、安装方式、本仓库 26 个可安装技能、贡献入口与 `LICENSE`
 - [贡献指南](CONTRIBUTING.md): 新增或修改 Skill 的目录、frontmatter、链接、本地校验和 Pull Request 要求
 - [技能质量标准](docs/skill-quality-standards.md): Skill 的触发、流程、输出、精简性、安全性与自动校验范围
-- [AI 漫剧技能分类索引](skills/ai-drama/README.md): ai-drama 容器，15 个 skill 按剧本/分镜/角色设定分组，含工作流概览
+- [AI 漫剧技能分类索引](skills/ai-drama/README.md): ai-drama 容器，16 个 skill 按剧本/分镜/角色设定分组，含工作流概览
 - [AI 音乐技能分类索引](skills/ai-music/README.md): ai-music 容器，2 个 skill，含工作流概览
 - [api-docs Skill 入口](skills/api-docs/SKILL.md): API 文档技能的使用场景与工作流索引
 - [prd-creator Skill 入口](skills/prd-creator/SKILL.md): PRD / 需求文档技能的使用场景与工作流索引
@@ -28,6 +28,7 @@
 - [jimeng-split-prompts Skill 入口](skills/ai-drama/jimeng-split-prompts/SKILL.md): 分镜脚本拆成即梦短视频提示词（每段 ≤15 秒 ≤2000 字）
 - [guofeng-beauty-portrait Skill 入口](skills/ai-drama/guofeng-beauty-portrait/SKILL.md): 国漫 CG 美女头像提示词，1:1
 - [guofeng-beauty-halfbody Skill 入口](skills/ai-drama/guofeng-beauty-halfbody/SKILL.md): 国漫 CG 美女上半身提示词，9:16
+- [guofeng-beauty-cover Skill 入口](skills/ai-drama/guofeng-beauty-cover/SKILL.md): 电影级超写实国漫 CG 美女封面提示词，固定面部超近景、默认 9:16，九个专业分项与负向提示词
 - [guofeng-beauty-turnaround Skill 入口](skills/ai-drama/guofeng-beauty-turnaround/SKILL.md): 古风美女四视图设定板提示词，16:9，8+ 种古风风格
 - [guofeng-handsome-male-turnaround Skill 入口](skills/ai-drama/guofeng-handsome-male-turnaround/SKILL.md): 古风帅气男主四视图设定板提示词，16:9
 - [guofeng-character-3d-sheet Skill 入口](skills/ai-drama/guofeng-character-3d-sheet/SKILL.md): 超写实 3D 国漫 CG 角色四视图设定板提示词
@@ -105,6 +106,7 @@
 
 ## Examples
 
+- [国漫 CG 美女封面完整示例](skills/ai-drama/guofeng-beauty-cover/references/example.md): 灰蓝柔光仙侠女主超近景，展示固定结构与皮肤、眼眉、唇部细节
 - [API 文档示例（虚构图书管理系统）](skills/api-docs/references/examples.md): 与 specification 对齐的完整示例
 - [PRD 示例与澄清对话示例](skills/prd-creator/references/examples.md): 完整 PRD 示例与需求澄清对话
 - [Agnes Image 生成脚本](skills/agnes-image/scripts/generate.py): 文生图 / 图生图 CLI，SKILL 推荐优先调用
