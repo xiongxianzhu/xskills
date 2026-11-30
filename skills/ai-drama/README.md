@@ -52,6 +52,7 @@ npx skills add xiongxianzhu/xskills --skill <技能名> -g -y
 | [`director-storyboard-sheet`](./director-storyboard-sheet/SKILL.md) | 分镜脚本 → 电影级导演故事板（Storyboard Sheet）完整提示词 |
 | [`seedance-storyboard`](./seedance-storyboard/SKILL.md) | Seedance 2.0+ 导演分镜：剧情 / 角色 PV / 动作 / 广告，素材绑定、时间预算、跨镜连续性、独立分段提示词与局部视频编辑，按实际版本适配 |
 | [`jimeng-split-prompts`](./jimeng-split-prompts/SKILL.md) | 把分镜脚本拆成即梦可生成的短视频提示词（每段 ≤15 秒 ≤2000 字） |
+| [`cover-motion-prompt`](./cover-motion-prompt/SKILL.md) | 读取单张封面，按原图选 9:16 或 16:9，输出 15 秒固定镜头、一镜到底的中文动效提示词 |
 
 ### 角色设定（提示词）
 

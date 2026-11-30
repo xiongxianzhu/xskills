@@ -7,7 +7,7 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Spec-6366F1?style=for-the-badge&logo=openai&logoColor=white)](https://agentskills.io)
 [![Skills CLI](https://img.shields.io/badge/CLI-npx%20skills-0EA5E9?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/skills)
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-27-F59E0B?style=for-the-badge)](./skills/)
+[![Skills](https://img.shields.io/badge/Skills-28-F59E0B?style=for-the-badge)](./skills/)
 [![llms.txt](https://img.shields.io/badge/llms.txt-Navigation-64748B?style=for-the-badge)](./llms.txt)
 [![Validate Skills](https://img.shields.io/github/actions/workflow/status/xiongxianzhu/xskills/validate-skills.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Validate%20Skills)](https://github.com/xiongxianzhu/xskills/actions/workflows/validate-skills.yml)
 [![Stars](https://img.shields.io/github/stars/xiongxianzhu/xskills?style=for-the-badge&logo=github&label=Stars&color=181717)](https://github.com/xiongxianzhu/xskills/stargazers)
@@ -59,10 +59,12 @@ npx skills list -g
 
 | 分类 | 数量 | 说明 |
 | --- | --- | --- |
-| [`ai-drama`](./skills/ai-drama/README.md) | 16 | AI 漫剧全链路：选题立项 → 文案 → 分镜 → 视频提示词 → 角色设定 → 成片发布 |
+| [`ai-drama`](./skills/ai-drama/README.md) | 17 | AI 漫剧全链路：选题立项 → 文案 → 分镜 → 视频提示词 → 角色设定 → 成片发布 |
 | [`ai-music`](./skills/ai-music/README.md) | 2 | AI 音乐：Suno 作词与配器、MV 分镜与视频提示词 |
 
 其中 [`seedance-storyboard`](./skills/ai-drama/seedance-storyboard/SKILL.md) 面向 Seedance 2.0 及后续版本，提供导演分镜、素材绑定、时间预算、动作与跨镜连续性、独立分段提示词和局部编辑方案；按实际版本与入口适配生成限制。
+
+[`cover-motion-prompt`](./skills/ai-drama/cover-motion-prompt/SKILL.md) 根据单张封面生成 15 秒固定镜头、一镜到底的图生视频提示词，人物、衣料与环境的动作按原图编写。
 
 新建 Skill：复制 [`skills/_template/`](./skills/_template/SKILL.md)（`metadata.internal: true`，不会被一键安装）。
 
