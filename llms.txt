@@ -1,6 +1,6 @@
 # xskills
 
-> 面向智能体的技能与提示词集合，包含 29 个可安装技能（通用 9 个、AI 漫剧 18 个、AI 音乐 2 个），另有 1 个内部技能模板。
+> 面向智能体的技能与提示词集合，包含 30 个可安装技能（通用 10 个、AI 漫剧 18 个、AI 音乐 2 个），另有 1 个内部技能模板。
 
 通过 `npx skills` 安装所需技能，从对应的 `SKILL.md` 进入工作流程。`prompts/` 中的提示词可直接复制使用。
 
@@ -17,6 +17,7 @@
 
 - [api-docs Skill 入口](skills/api-docs/SKILL.md): API 文档技能的使用场景与工作流索引
 - [prd-creator Skill 入口](skills/prd-creator/SKILL.md): PRD / 需求文档技能的使用场景与工作流索引
+- [visual-style-dna Skill 入口](skills/visual-style-dna/SKILL.md): 从参考图提取七层视觉风格 DNA，编写可迁移到新主题的提示词
 - [agnes-image Skill 入口](skills/agnes-image/SKILL.md): Agnes Image 2.1 Flash 文生图 / 图生图技能的用法与约束
 - [agnes-video Skill 入口](skills/agnes-video/SKILL.md): Agnes-Video-V2.0 文生 / 图生 / 多图 / 关键帧视频技能（异步任务式）的用法与约束
 - [dingtalk-log Skill 入口](skills/dingtalk-log/SKILL.md): 钉钉工作日志生成；口语任务润色为正式编号列表
@@ -127,6 +128,7 @@
 
 ## Examples
 
+- [参考图风格 DNA 示例](skills/visual-style-dna/references/style.json): 从一张信息图提取的七层风格档案，包含实测配色占比与可复用的提示词种子
 - [国漫 CG 美女封面完整示例](skills/ai-drama/guofeng-beauty-cover/references/example.md): 灰蓝柔光仙侠女主超近景，展示固定结构与皮肤、眼眉、唇部细节
 - [Seedance 完整示例](skills/ai-drama/seedance-storyboard/references/examples.md): 角色一镜到底、30 秒动作分段、精确字幕和 2.5 局部编辑
 - [Seedance 行为评估](skills/ai-drama/seedance-storyboard/evals/evals.json): 10 个真实任务，检查需求保真、时间预算、连续性和素材引用
