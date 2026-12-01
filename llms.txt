@@ -119,7 +119,7 @@
 - [Q 版角色一致性锁定](skills/ai-drama/chibi-character-redraw/references/identity-lock.md): 脸/眼/眉/嘴/妆/气质/发/纹理等识别特征锁定规则
 - [Q 版轻写实风格规范](skills/ai-drama/chibi-character-redraw/references/style-specs.md): 3 头身比例、轻写实 CG、光影色彩、画面基础与 Negative Prompt
 - [通用角色三视图身份锁定](skills/ai-drama/character-turnaround-sheet/references/identity-lock.md): 参考图、角色卡和类人角色的跨视图身份与不对称特征锁定规则
-- [通用角色三视图提示词模板](skills/ai-drama/character-turnaround-sheet/references/prompt-template.md): 16:9 四栏版式、A-Pose、三点布光和禁止项的提示词组织规范
+- [通用角色三视图提示词模板](skills/ai-drama/character-turnaround-sheet/references/prompt-template.md): 16:9 四栏版式、双臂自然下垂的站姿、三点布光和禁止项的提示词组织规范
 - [Suno 曲风矩阵](skills/ai-music/suno-lyric-creator/references/genre-matrix.md): 18+ 曲风的特征、BPM、配器与人声
 - [Suno 歌曲结构](skills/ai-music/suno-lyric-creator/references/song-structures.md): 主歌/副歌/桥段/前奏/尾奏的结构模板
 - [Suno Prompt 公式](skills/ai-music/suno-lyric-creator/references/prompt-formula.md): 英文 Prompt 的字段、顺序与写法
