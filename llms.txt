@@ -1,16 +1,20 @@
 # xskills
 
-> 个人维护的 Agent Skills 与提示词集合：26 个可安装 Skill 位于 `skills/`（另含 1 个内部模板，按领域分扁平与 catalog 两类布局），按需使用的 Prompt 位于 `prompts/`，配合 `npx skills` CLI 安装 Skill 到 Cursor、Claude Code 等智能体全局目录。
+> 面向智能体的技能与提示词集合，包含 29 个可安装技能（通用 9 个、AI 漫剧 18 个、AI 音乐 2 个），另有 1 个内部技能模板。
 
-本仓库**不含应用业务代码**。Skill 以 **`SKILL.md` 入口**与 **references/** 为主；提示词为普通 Markdown，手动复制使用。入口说明见 [README](README.md)。
+通过 `npx skills` 安装所需技能，从对应的 `SKILL.md` 进入工作流程。`prompts/` 中的提示词可直接复制使用。
 
 ## Documentation
 
-- [README](README.md): 仓库说明、Skill 目录约定、安装方式、本仓库 26 个可安装技能、贡献入口与 `LICENSE`
+- [README](README.md): 仓库说明、Skill 目录约定、安装方式、技能目录、贡献入口与 `LICENSE`
 - [贡献指南](CONTRIBUTING.md): 新增或修改 Skill 的目录、frontmatter、链接、本地校验和 Pull Request 要求
 - [技能质量标准](docs/skill-quality-standards.md): Skill 的触发、流程、输出、精简性、安全性与自动校验范围
-- [AI 漫剧技能分类索引](skills/ai-drama/README.md): ai-drama 容器，16 个 skill 按剧本/分镜/角色设定分组，含工作流概览
-- [AI 音乐技能分类索引](skills/ai-music/README.md): ai-music 容器，2 个 skill，含工作流概览
+- [AI 漫剧技能分类索引](skills/ai-drama/README.md): 从选题到成片的工作流，以及剧本、分镜与角色设定技能
+- [AI 音乐技能分类索引](skills/ai-music/README.md): 歌曲创作与 MV 分镜工作流
+- [提示词库索引](prompts/README.md): 按需手动使用的 Prompt 分类与新增说明
+
+## 通用技能
+
 - [api-docs Skill 入口](skills/api-docs/SKILL.md): API 文档技能的使用场景与工作流索引
 - [prd-creator Skill 入口](skills/prd-creator/SKILL.md): PRD / 需求文档技能的使用场景与工作流索引
 - [agnes-image Skill 入口](skills/agnes-image/SKILL.md): Agnes Image 2.1 Flash 文生图 / 图生图技能的用法与约束
@@ -19,13 +23,19 @@
 - [cocos-mini-game Skill 入口](skills/cocos-mini-game/SKILL.md): 按请求策划、开发或修改 Cocos Creator 3.8+ 的 2D 小游戏，支持微信与抖音，完整流程按需启用
 - [write-wechat-articles Skill 入口](skills/write-wechat-articles/SKILL.md): 编写简洁的技术、AI 创作实践与提示词分享公众号文章，并生成可复制的 HTML 富文本预览
 - [docs-writer Skill 入口](skills/docs-writer/SKILL.md): 编写 README、部署、架构、技术栈、任务清单与数据库设计文档；基于事实，结构清晰，表达精简
+- [write-articles Skill 入口](skills/write-articles/SKILL.md): 撰写或改写文章并保存为标题.md，包含标题、URL 路由标识（slug）、正文、标签、摘要和创建时间，默认保存到 articles/
+
+## AI 漫剧技能
+
+- [ai-drama-production Skill 入口](skills/ai-drama/ai-drama-production/SKILL.md): AI 漫剧从选题到成片的九步生产线，含声画对位、角色一致性、即梦 / Seedance 提示词与剪辑发布；支持 16:9 / 9:16，未指定画幅时默认 16:9
 - [ai-novel-writer Skill 入口](skills/ai-drama/ai-novel-writer/SKILL.md): 创作、续写和诊断追读优先的网文；市场选题、书名检测与漫剧资料按需启用，短篇和局部修改不套用连载全流程
 - [novel-to-script Skill 入口](skills/ai-drama/novel-to-script/SKILL.md): 小说改编为视频分镜脚本，含角色卡、场景拆分、画面提示词、声音标注
 - [manju-short-video-polish Skill 入口](skills/ai-drama/manju-short-video-polish/SKILL.md): 小说原文润色为漫剧短视频文案（第一人称、黄金钩子、高完播）
 - [industrial-storyboard Skill 入口](skills/ai-drama/industrial-storyboard/SKILL.md): 故事脚本转工业级电影分镜（机位/景别/运镜/光影/音效）
 - [director-storyboard-sheet Skill 入口](skills/ai-drama/director-storyboard-sheet/SKILL.md): 分镜脚本转电影级导演故事板完整提示词
-- [seedance-storyboard Skill 入口](skills/ai-drama/seedance-storyboard/SKILL.md): Seedance / 即梦 / 小云雀沉浸式短片分镜与 ≤2000 字中文提示词
+- [seedance-storyboard Skill 入口](skills/ai-drama/seedance-storyboard/SKILL.md): Seedance 2.0+ 导演分镜与提示词，按版本适配，支持素材绑定、时间预算、连续性、长片分段与局部编辑
 - [jimeng-split-prompts Skill 入口](skills/ai-drama/jimeng-split-prompts/SKILL.md): 分镜脚本拆成即梦短视频提示词（每段 ≤15 秒 ≤2000 字）
+- [cover-motion-prompt Skill 入口](skills/ai-drama/cover-motion-prompt/SKILL.md): 以封面为首帧，按原图选 9:16 或 16:9，编写 15 秒固定镜头、一镜到底的中文动效提示词
 - [guofeng-beauty-portrait Skill 入口](skills/ai-drama/guofeng-beauty-portrait/SKILL.md): 国漫 CG 美女头像提示词，1:1
 - [guofeng-beauty-halfbody Skill 入口](skills/ai-drama/guofeng-beauty-halfbody/SKILL.md): 国漫 CG 美女上半身提示词，9:16
 - [guofeng-beauty-cover Skill 入口](skills/ai-drama/guofeng-beauty-cover/SKILL.md): 电影级超写实国漫 CG 美女封面提示词，固定面部超近景、默认 9:16，九个专业分项与负向提示词
@@ -35,20 +45,19 @@
 - [character-turnaround-sheet Skill 入口](skills/ai-drama/character-turnaround-sheet/SKILL.md): 通用人类与类人角色三视图提示词，支持文字、角色卡与参考图特征锁定
 - [chibi-character-redraw Skill 入口](skills/ai-drama/chibi-character-redraw/SKILL.md): 任意参考角色 Q 版轻写实（3 头身、白底、收藏级手办）重绘提示词，严格锁定原角色识别度
 - [character-design-board Skill 入口](skills/ai-drama/character-design-board/SKILL.md): 横版角色设定板（黑金版式 + 主肖像 + 三视图 + 多细节栏目，16:9 收藏级设定稿）
+
+## AI 音乐技能
+
 - [suno-lyric-creator Skill 入口](skills/ai-music/suno-lyric-creator/SKILL.md): 面向 Suno AI 创作或修改歌词、纯音乐结构、Prompt 与配器，名称查重按需执行
 - [music-mv-storyboard Skill 入口](skills/ai-music/music-mv-storyboard/SKILL.md): 根据歌曲信息生成覆盖整首歌的 MV 分镜与 Seedance / 即梦视频提示词
-- [提示词库索引](prompts/README.md): 按需手动使用的 Prompt 分类与新增说明
 
 ## Prompts
 
 - [提示词格式模板](prompts/_template.md): 新建提示词时的 frontmatter 与正文结构
-- [coding/](prompts/coding/): 编码相关提示词（代码审查、重构、调试等）
-- [writing/](prompts/writing/): 写作相关提示词（文档、博客、汇报等）
-- [design/](prompts/design/): 设计相关提示词（UI 评审、设计系统等）
-- [meta/clarify-before-execute.md](prompts/meta/clarify-before-execute.md): 先提问澄清需求，确认后再执行
-- [meta/loop-readiness-check.md](prompts/meta/loop-readiness-check.md): 四条件自检，判断用 Prompt、Skill 还是 Loop
-- [meta/](prompts/meta/): 元提示（Loop 就绪度、执行前澄清等）
-- [Skill 模板](skills/_template/SKILL.md): 新建 Skill 时复制；含 Gate、停止条件（`metadata.internal: true`，一键安装时跳过）
+- [Obsidian 跨项目长期记忆](prompts/coding/obsidian-cross-project-memory.md): 任务开始前检索项目上下文，结束后记录结论
+- [超人提示词七连](prompts/meta/superhuman-prompts.md): 七条可独立使用的学习、思维与目标规划提示词
+- [执行前澄清需求](prompts/meta/clarify-before-execute.md): 先提问澄清需求，确认后再执行
+- [Loop 就绪度检查](prompts/meta/loop-readiness-check.md): 四条件自检，判断用 Prompt、Skill 还是 Loop
 
 ## Specifications
 
@@ -90,9 +99,21 @@
 - [网文原创性控制](skills/ai-drama/ai-novel-writer/references/originality-control.md): 熟悉承诺、差异化变量、故事引擎与同质化审判
 - [网文质量审判](skills/ai-drama/ai-novel-writer/references/quality-review.md): 阅读检查点、硬性失败项与最小重写
 - [漫剧改编交接规范](skills/ai-drama/ai-novel-writer/references/manju-adaptation.md): 正文定稿后的拆集、可视化与制作压缩交接
-- [Seedance 视频规格](skills/ai-drama/seedance-storyboard/references/seedance-specs.md): 时长、分辨率、横竖屏与生成约束
-- [Seedance 提示词压缩](skills/ai-drama/seedance-storyboard/references/prompt-compression.md): ≤2000 字中文提示词的压缩与取舍规则
-- [即梦合规约束](skills/ai-drama/seedance-storyboard/references/compliance-jimeng.md): 即梦内容审核与提示词合规边界
+- [Seedance 版本与平台适配](skills/ai-drama/seedance-storyboard/references/seedance-specs.md): 带来源与日期的能力基线，区分版本、入口、任务模式和创作建议
+- [Seedance 导演调度与时间预算](skills/ai-drama/seedance-storyboard/references/directing-and-timing.md): 节拍、对白估时、运镜路径、动作因果与分段接点
+- [Seedance 素材绑定与连续性](skills/ai-drama/seedance-storyboard/references/continuity-and-references.md): 参考用途、身份、轴线、视线、持物、跨段状态与局部修改
+- [Seedance 提示词编译与压缩](skills/ai-drama/seedance-storyboard/references/prompt-compression.md): 独立生成段、保真压缩、每段与全文预算、字幕及计数口径
+- [Seedance 输出与验收](skills/ai-drama/seedance-storyboard/references/output-and-review.md): 完整版、精简版、局部修改版及质量审核
+- [Seedance 表演型成功案例](skills/ai-drama/seedance-storyboard/references/performance-pattern.md): 用户反馈成功的对镜口播写法、模块结构、情绪节拍及动作戏迁移边界
+- [Seedance 平台边界与失败处理](skills/ai-drama/seedance-storyboard/references/compliance-jimeng.md): 按实际错误排查模式、素材、内容和生成质量
+- [漫剧选题与开头钩子](skills/ai-drama/ai-drama-production/references/topic-and-hook.md): 赛道判断、对标拆解、六维选题评分、标题封面与前 15 秒结构
+- [漫剧集纲与单集结构](skills/ai-drama/ai-drama-production/references/series-structure.md): 全季骨架、单集七拍、卡点类型、集纲与伏笔表
+- [漫剧声画对位](skills/ai-drama/ai-drama-production/references/script-to-screen.md): 小说改写三层法、声画对位表、台词字数与停顿换算
+- [漫剧角色一致性](skills/ai-drama/ai-drama-production/references/character-consistency.md): 角色资产卡、身份锁定句、进化形态表、参考图复用与漂移修复
+- [漫剧横竖屏分镜](skills/ai-drama/ai-drama-production/references/storyboard.md): 16:9 / 9:16 构图与安全区、景别与运镜、镜头时长节奏、动作拆解
+- [漫剧逐镜提示词](skills/ai-drama/ai-drama-production/references/shot-prompts.md): 即梦 / Seedance 2.0 提示词骨架、时长与字数限制、画幅选择、首尾帧与模型替换
+- [漫剧配音配乐](skills/ai-drama/ai-drama-production/references/audio-and-music.md): 试音、TTS 分段、BGM 情绪曲线、音效清单与混音电平
+- [漫剧剪辑与发布](skills/ai-drama/ai-drama-production/references/edit-and-delivery.md): 剪辑顺序、横竖屏字幕与导出参数、调色、封面标题与发布检查
 - [古风美女风格库](skills/ai-drama/guofeng-beauty-turnaround/references/style-library.md): 仙侠、敦煌、江南等 8+ 种古风风格定义
 - [古风男主风格库](skills/ai-drama/guofeng-handsome-male-turnaround/references/style-library.md): 古风男性角色风格与配饰定义
 - [Q 版角色一致性锁定](skills/ai-drama/chibi-character-redraw/references/identity-lock.md): 脸/眼/眉/嘴/妆/气质/发/纹理等识别特征锁定规则
@@ -107,14 +128,18 @@
 ## Examples
 
 - [国漫 CG 美女封面完整示例](skills/ai-drama/guofeng-beauty-cover/references/example.md): 灰蓝柔光仙侠女主超近景，展示固定结构与皮肤、眼眉、唇部细节
+- [Seedance 完整示例](skills/ai-drama/seedance-storyboard/references/examples.md): 角色一镜到底、30 秒动作分段、精确字幕和 2.5 局部编辑
+- [Seedance 行为评估](skills/ai-drama/seedance-storyboard/evals/evals.json): 10 个真实任务，检查需求保真、时间预算、连续性和素材引用
 - [API 文档示例（虚构图书管理系统）](skills/api-docs/references/examples.md): 与 specification 对齐的完整示例
 - [PRD 示例与澄清对话示例](skills/prd-creator/references/examples.md): 完整 PRD 示例与需求澄清对话
 - [Agnes Image 生成脚本](skills/agnes-image/scripts/generate.py): 文生图 / 图生图 CLI，SKILL 推荐优先调用
 - [Agnes Video 生成脚本](skills/agnes-video/scripts/generate.py): 视频生成 CLI，SKILL 推荐优先调用
 - [公众号富文本预览模板](skills/write-wechat-articles/assets/wechat-preview-template.html): 单文件深浅阅读预览、富文本复制与可见手动复制回退
+- [漫剧分镜时长校验脚本](skills/ai-drama/ai-drama-production/scripts/timeline.py): 按镜头数与权重分配时长、校验分镜 CSV 的总时长与每镜语速
 
 ## Configuration
 
+- [Skill 模板](skills/_template/SKILL.md): 新建 Skill 时复制；含 Gate、停止条件（`metadata.internal: true`，一键安装时跳过）
 - [Agent 协作说明](AGENTS.md): 默认语言、仓库结构、Skill 约定、修改原则与验证要求
 - [Git 工作流约定（分支与 Conventional Commits）](.cursor/rules/git-workflow.mdc): 本仓库协作时建议遵循的分支命名与提交类型
 - [Git 提交信息规则（简体中文）](.cursor/rules/git-commit-message.mdc): Cursor Git 面板生成提交信息时使用简体中文 Conventional Commits
@@ -124,4 +149,6 @@
 
 ## Optional
 
+- [公众号写作技能需求](docs/prd-write-wechat-articles.md): 记录公众号文章写作技能的需求与范围
+- [通用角色三视图设计](docs/character-turnaround-sheet-design.md): 角色设定板的布局与跨视图一致性要求
 - [LICENSE](LICENSE): 开源许可正文（MIT）

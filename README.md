@@ -7,7 +7,7 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Spec-6366F1?style=for-the-badge&logo=openai&logoColor=white)](https://agentskills.io)
 [![Skills CLI](https://img.shields.io/badge/CLI-npx%20skills-0EA5E9?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/skills)
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-26-F59E0B?style=for-the-badge)](./skills/)
+[![Skills](https://img.shields.io/badge/Skills-29-F59E0B?style=for-the-badge)](./skills/)
 [![llms.txt](https://img.shields.io/badge/llms.txt-Navigation-64748B?style=for-the-badge)](./llms.txt)
 [![Validate Skills](https://img.shields.io/github/actions/workflow/status/xiongxianzhu/xskills/validate-skills.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Validate%20Skills)](https://github.com/xiongxianzhu/xskills/actions/workflows/validate-skills.yml)
 [![Stars](https://img.shields.io/github/stars/xiongxianzhu/xskills?style=for-the-badge&logo=github&label=Stars&color=181717)](https://github.com/xiongxianzhu/xskills/stargazers)
@@ -26,16 +26,14 @@
 ```bash
 npx skills add xiongxianzhu/xskills --list
 npx skills add xiongxianzhu/xskills --skill api-docs -g -y
-npx skills add xiongxianzhu/xskills --skill prd-creator -g -y
-npx skills add xiongxianzhu/xskills --skill docs-writer -g -y
-npx skills add xiongxianzhu/xskills --skill cocos-mini-game -g -y
-npx skills add xiongxianzhu/xskills --skill write-wechat-articles -g -y
 npx skills list -g
 ```
 
-安装后在对话中说「按 api-docs 规范写接口文档」或「写一篇 AI 音乐公众号文章」即可触发对应技能。更多安装场景见下节。
+在全局技能列表中看到 `api-docs` 后，即可在智能体对话中输入「按 api-docs 规范写接口文档」。
 
 ## 本仓库技能
+
+以下是 9 个通用技能。AI 漫剧和 AI 音乐技能见下方分类索引。
 
 | 技能 | 说明 | 文档 |
 | --- | --- | --- |
@@ -47,6 +45,7 @@ npx skills list -g
 | [`cocos-mini-game`](./skills/cocos-mini-game/SKILL.md) | 按请求策划、开发或修改 Cocos Creator 2D 小游戏，支持微信与抖音，完整流程按需启用 | [PRD 模板](./skills/cocos-mini-game/references/prd-template.md) |
 | [`write-wechat-articles`](./skills/write-wechat-articles/SKILL.md) | 编写技术与 AI 创作实践公众号文章，内置 6 款阅读主题与 HTML 富文本预览 | [排版](./skills/write-wechat-articles/references/wechat-formatting.md)、[主题](./skills/write-wechat-articles/references/themes.md) |
 | [`docs-writer`](./skills/docs-writer/SKILL.md) | 编写 README、部署、架构、技术栈、任务清单与数据库设计文档；基于事实，结构清晰，表达精简 | [结构规范](./skills/docs-writer/references/templates.md) · [写作规范](./skills/docs-writer/references/style-guide.md) |
+| [`write-articles`](./skills/write-articles/SKILL.md) | 撰写或改写文章，保存为 `标题.md`，包含标题、URL 路由标识（slug）、正文、标签、摘要和创建时间 | 默认保存到 `articles/`，使用 YAML 元数据与 Markdown 正文 |
 
 `write-wechat-articles` 会将文章保存到 `微信公众号文章/YYYY-MM-DD-短标题/`，并生成 `article.md`、`wechat.md`、`wechat.html` 和 `assets.md`。打开 `wechat.html`，点击“复制到公众号”后可直接粘贴到微信公众号编辑器。
 
@@ -58,10 +57,14 @@ npx skills list -g
 
 | 分类 | 数量 | 说明 |
 | --- | --- | --- |
-| [`ai-drama`](./skills/ai-drama/README.md) | 16 | AI 漫剧全链路：小说原作 → 文案 → 分镜 → 视频提示词 → 角色设定与封面 |
+| [`ai-drama`](./skills/ai-drama/README.md) | 18 | AI 漫剧全链路：选题立项 → 文案 → 分镜 → 视频提示词 → 角色设定与封面 → 成片发布 |
 | [`ai-music`](./skills/ai-music/README.md) | 2 | AI 音乐：Suno 作词与配器、MV 分镜与视频提示词 |
 
-`guofeng-beauty-cover` 生成电影级超写实国漫 CG 美女封面中文提示词，固定面部超近景、默认 9:16，按九个专业分项与负向提示词交付。见[技能说明](./skills/ai-drama/guofeng-beauty-cover/SKILL.md)与[完整示例](./skills/ai-drama/guofeng-beauty-cover/references/example.md)。
+其中 [`seedance-storyboard`](./skills/ai-drama/seedance-storyboard/SKILL.md) 面向 Seedance 2.0 及后续版本，提供导演分镜、素材绑定、时间预算、动作与跨镜连续性、独立分段提示词和局部编辑方案；按实际版本与入口适配生成限制。
+
+[`guofeng-beauty-cover`](./skills/ai-drama/guofeng-beauty-cover/SKILL.md) 编写国漫 CG 美女封面提示词，固定面部超近景，默认画幅为 9:16。[完整示例](./skills/ai-drama/guofeng-beauty-cover/references/example.md) 展示了九个分项和负向提示词。
+
+[`cover-motion-prompt`](./skills/ai-drama/cover-motion-prompt/SKILL.md) 根据单张封面生成 15 秒固定镜头、一镜到底的图生视频提示词，人物、衣料与环境的动作按原图编写。
 
 新建 Skill：复制 [`skills/_template/`](./skills/_template/SKILL.md)（`metadata.internal: true`，不会被一键安装）。
 
@@ -92,11 +95,28 @@ npx skills list -g
 
 其他命令：`list` / `find` / `update` / `remove` / `init`。完整说明见 [npm: skills](https://www.npmjs.com/package/skills)、[skills.sh](https://skills.sh)、[Agent Skills 规范](https://agentskills.io)。
 
+## 卸载
+
+使用 `npx skills remove` 卸载已安装技能，将示例中的 `api-docs` 替换为要卸载的技能名称。
+
+| 场景 | 命令 |
+| --- | --- |
+| 交互选择全局技能 | `npx skills remove -g` |
+| 卸载单个全局技能 | `npx skills remove api-docs -g -y` |
+| 卸载多个全局技能 | `npx skills remove api-docs prd-creator -g -y` |
+| 仅从 Cursor 全局卸载 | `npx skills remove api-docs -a cursor -g -y` |
+| 卸载当前项目的技能 | `npx skills remove api-docs -y` |
+
+全局安装的技能需加 `-g`；项目级卸载需在对应项目目录执行，不加 `-g`。去掉 `-y` 可保留确认提示。卸载后运行 `npx skills list -g`（项目级用 `npx skills list`），确认对应范围内已无该技能。
+
+参数说明见 [Skills CLI 卸载文档](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-remove)。
+
 ## 推荐技能
 
 | 技能 | 说明 |
 | --- | --- |
 | [frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) | 高完成度前端界面 |
+| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 跨平台 UI/UX 设计，提供风格、配色、字体搭配与交互规范，支持按产品需求生成设计系统 |
 | [shadcn](https://ui.shadcn.com/docs/skills) | shadcn/ui 组件发现、安装与组合；读取 `components.json` |
 | [find-skills](https://github.com/vercel-labs/skills) | 对话中发现、安装技能 |
 | [git-commit](https://skills.sh/github/awesome-copilot/git-commit) | 约定式提交；说 commit / push 触发提交与推送 |
@@ -160,6 +180,12 @@ npx skills add pbakaus/impeccable@impeccable -g -y
 npx skills add cathrynlavery/diagram-design --skill diagram-design -g -y
 npx skills add tt-a1i/archify --skill archify -g -y
 npx skills add blader/humanizer --skill humanizer -g -y
+```
+
+`ui-ux-pro-max` 使用官方 CLI 全局安装到 `~/.agents/skills/`，可跨项目使用。搜索脚本需要 Python 3：
+
+```bash
+npx ui-ux-pro-max-cli init --ai universal --global
 ```
 
 ## 故障排查
