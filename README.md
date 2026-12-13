@@ -7,7 +7,7 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Spec-6366F1?style=for-the-badge&logo=openai&logoColor=white)](https://agentskills.io)
 [![Skills CLI](https://img.shields.io/badge/CLI-npx%20skills-0EA5E9?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/skills)
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-28-F59E0B?style=for-the-badge)](./skills/)
+[![Skills](https://img.shields.io/badge/Skills-30-F59E0B?style=for-the-badge)](./skills/)
 [![llms.txt](https://img.shields.io/badge/llms.txt-Navigation-64748B?style=for-the-badge)](./llms.txt)
 [![Validate Skills](https://img.shields.io/github/actions/workflow/status/xiongxianzhu/xskills/validate-skills.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Validate%20Skills)](https://github.com/xiongxianzhu/xskills/actions/workflows/validate-skills.yml)
 [![Stars](https://img.shields.io/github/stars/xiongxianzhu/xskills?style=for-the-badge&logo=github&label=Stars&color=181717)](https://github.com/xiongxianzhu/xskills/stargazers)
@@ -26,21 +26,20 @@
 ```bash
 npx skills add xiongxianzhu/xskills --list
 npx skills add xiongxianzhu/xskills --skill api-docs -g -y
-npx skills add xiongxianzhu/xskills --skill prd-creator -g -y
-npx skills add xiongxianzhu/xskills --skill docs-writer -g -y
-npx skills add xiongxianzhu/xskills --skill cocos-mini-game -g -y
-npx skills add xiongxianzhu/xskills --skill write-wechat-articles -g -y
 npx skills list -g
 ```
 
-安装后在对话中说「按 api-docs 规范写接口文档」或「写一篇 AI 音乐公众号文章」即可触发对应技能。更多安装场景见下节。
+在全局技能列表中看到 `api-docs` 后，即可在智能体对话中输入「按 api-docs 规范写接口文档」。
 
 ## 本仓库技能
+
+以下是 10 个通用技能。AI 漫剧和 AI 音乐技能见下方分类索引。
 
 | 技能 | 说明 | 文档 |
 | --- | --- | --- |
 | [`api-docs`](./skills/api-docs/SKILL.md) | 按规范编写 API 文档 | [规范](./skills/api-docs/references/specification.md) |
 | [`prd-creator`](./skills/prd-creator/SKILL.md) | 编写 PRD / 需求文档 | [模板](./skills/prd-creator/references/template.md) |
+| [`visual-style-dna`](./skills/visual-style-dna/SKILL.md) | 从参考图提取七层视觉风格 DNA，复用于新主题的提示词 | [风格 JSON 示例](./skills/visual-style-dna/references/style.json) |
 | [`agnes-image`](./skills/agnes-image/SKILL.md) | Agnes Image 文生图 / 图生图 | [API](./skills/agnes-image/references/api.md) |
 | [`agnes-video`](./skills/agnes-video/SKILL.md) | Agnes Video 文生 / 图生 / 关键帧 | [API](./skills/agnes-video/references/api.md) |
 | [`dingtalk-log`](./skills/dingtalk-log/SKILL.md) | 口语任务润色为钉钉工作日志 | [说明](./skills/dingtalk-log/references/usage.md) |
@@ -59,10 +58,12 @@ npx skills list -g
 
 | 分类 | 数量 | 说明 |
 | --- | --- | --- |
-| [`ai-drama`](./skills/ai-drama/README.md) | 17 | AI 漫剧全链路：选题立项 → 文案 → 分镜 → 视频提示词 → 角色设定 → 成片发布 |
+| [`ai-drama`](./skills/ai-drama/README.md) | 18 | AI 漫剧全链路：选题立项 → 文案 → 分镜 → 视频提示词 → 角色设定与封面 → 成片发布 |
 | [`ai-music`](./skills/ai-music/README.md) | 2 | AI 音乐：Suno 作词与配器、MV 分镜与视频提示词 |
 
 其中 [`seedance-storyboard`](./skills/ai-drama/seedance-storyboard/SKILL.md) 面向 Seedance 2.0 及后续版本，提供导演分镜、素材绑定、时间预算、动作与跨镜连续性、独立分段提示词和局部编辑方案；按实际版本与入口适配生成限制。
+
+[`guofeng-beauty-cover`](./skills/ai-drama/guofeng-beauty-cover/SKILL.md) 编写国漫 CG 美女封面提示词，固定面部超近景，默认画幅为 9:16。[完整示例](./skills/ai-drama/guofeng-beauty-cover/references/example.md) 展示了九个分项和负向提示词。
 
 [`cover-motion-prompt`](./skills/ai-drama/cover-motion-prompt/SKILL.md) 根据单张封面生成 15 秒固定镜头、一镜到底的图生视频提示词，人物、衣料与环境的动作按原图编写。
 
