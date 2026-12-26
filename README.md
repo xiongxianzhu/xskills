@@ -7,7 +7,7 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Spec-6366F1?style=for-the-badge&logo=openai&logoColor=white)](https://agentskills.io)
 [![Skills CLI](https://img.shields.io/badge/CLI-npx%20skills-0EA5E9?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/skills)
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-31-F59E0B?style=for-the-badge)](./skills/)
+[![Skills](https://img.shields.io/badge/Skills-32-F59E0B?style=for-the-badge)](./skills/)
 [![llms.txt](https://img.shields.io/badge/llms.txt-Navigation-64748B?style=for-the-badge)](./llms.txt)
 [![Validate Skills](https://img.shields.io/github/actions/workflow/status/xiongxianzhu/xskills/validate-skills.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Validate%20Skills)](https://github.com/xiongxianzhu/xskills/actions/workflows/validate-skills.yml)
 [![Stars](https://img.shields.io/github/stars/xiongxianzhu/xskills?style=for-the-badge&logo=github&label=Stars&color=181717)](https://github.com/xiongxianzhu/xskills/stargazers)
@@ -33,7 +33,7 @@ npx skills list -g
 
 ## 本仓库技能
 
-以下是 10 个通用技能。AI 漫剧和 AI 音乐技能见下方分类索引。
+以下是 11 个通用技能。AI 漫剧和 AI 音乐技能见下方分类索引。
 
 | 技能 | 说明 | 文档 |
 | --- | --- | --- |
@@ -42,6 +42,7 @@ npx skills list -g
 | [`visual-style-dna`](./skills/visual-style-dna/SKILL.md) | 从参考图提取七层视觉风格 DNA，复用于新主题的提示词 | [风格 JSON 示例](./skills/visual-style-dna/references/style.json) |
 | [`agnes-image`](./skills/agnes-image/SKILL.md) | Agnes Image 文生图 / 图生图 | [API](./skills/agnes-image/references/api.md) |
 | [`agnes-video`](./skills/agnes-video/SKILL.md) | Agnes Video 文生 / 图生 / 关键帧 | [API](./skills/agnes-video/references/api.md) |
+| [`wechat-red-packet-cover`](./skills/wechat-red-packet-cover/SKILL.md) | 创作静态、动态或双版微信红包封面，每版含封面挂件和气泡挂件 | [制作规范](./skills/wechat-red-packet-cover/references/specifications.md) · [文件检查](./skills/wechat-red-packet-cover/references/preflight.md) |
 | [`dingtalk-log`](./skills/dingtalk-log/SKILL.md) | 口语任务润色为钉钉工作日志 | [说明](./skills/dingtalk-log/references/usage.md) |
 | [`cocos-mini-game`](./skills/cocos-mini-game/SKILL.md) | 按请求策划、开发或修改 Cocos Creator 2D 小游戏，支持微信与抖音，完整流程按需启用 | [PRD 模板](./skills/cocos-mini-game/references/prd-template.md) |
 | [`write-wechat-articles`](./skills/write-wechat-articles/SKILL.md) | 编写技术与 AI 创作实践公众号文章，内置 6 款阅读主题与 HTML 富文本预览 | [排版](./skills/write-wechat-articles/references/wechat-formatting.md)、[主题](./skills/write-wechat-articles/references/themes.md) |
