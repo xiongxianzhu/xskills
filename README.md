@@ -97,6 +97,57 @@ npx skills list -g
 
 其他命令：`list` / `find` / `update` / `remove` / `init`。完整说明见 [npm: skills](https://www.npmjs.com/package/skills)、[skills.sh](https://skills.sh)、[Agent Skills 规范](https://agentskills.io)。
 
+### 按技能全局安装
+
+每行安装一个技能，复制需要的命令运行即可。
+
+#### 通用技能
+
+```bash
+npx skills add xiongxianzhu/xskills --skill api-docs -g -y
+npx skills add xiongxianzhu/xskills --skill prd-creator -g -y
+npx skills add xiongxianzhu/xskills --skill visual-style-dna -g -y
+npx skills add xiongxianzhu/xskills --skill agnes-image -g -y
+npx skills add xiongxianzhu/xskills --skill agnes-video -g -y
+npx skills add xiongxianzhu/xskills --skill wechat-red-packet-cover -g -y
+npx skills add xiongxianzhu/xskills --skill dingtalk-log -g -y
+npx skills add xiongxianzhu/xskills --skill cocos-mini-game -g -y
+npx skills add xiongxianzhu/xskills --skill write-wechat-articles -g -y
+npx skills add xiongxianzhu/xskills --skill docs-writer -g -y
+npx skills add xiongxianzhu/xskills --skill write-articles -g -y
+```
+
+#### AI 漫剧
+
+```bash
+npx skills add xiongxianzhu/xskills --skill ai-drama-production -g -y
+npx skills add xiongxianzhu/xskills --skill ai-novel-writer -g -y
+npx skills add xiongxianzhu/xskills --skill novel-to-script -g -y
+npx skills add xiongxianzhu/xskills --skill manju-short-video-polish -g -y
+npx skills add xiongxianzhu/xskills --skill industrial-storyboard -g -y
+npx skills add xiongxianzhu/xskills --skill director-storyboard-sheet -g -y
+npx skills add xiongxianzhu/xskills --skill seedance-storyboard -g -y
+npx skills add xiongxianzhu/xskills --skill jimeng-split-prompts -g -y
+npx skills add xiongxianzhu/xskills --skill cover-motion-prompt -g -y
+npx skills add xiongxianzhu/xskills --skill guofeng-beauty-portrait -g -y
+npx skills add xiongxianzhu/xskills --skill guofeng-beauty-halfbody -g -y
+npx skills add xiongxianzhu/xskills --skill guofeng-beauty-cover -g -y
+npx skills add xiongxianzhu/xskills --skill guofeng-beauty-turnaround -g -y
+npx skills add xiongxianzhu/xskills --skill guofeng-handsome-male-turnaround -g -y
+npx skills add xiongxianzhu/xskills --skill guofeng-character-3d-sheet -g -y
+npx skills add xiongxianzhu/xskills --skill character-turnaround-sheet -g -y
+npx skills add xiongxianzhu/xskills --skill chibi-character-redraw -g -y
+npx skills add xiongxianzhu/xskills --skill fantasy-goddess-board -g -y
+npx skills add xiongxianzhu/xskills --skill character-design-board -g -y
+```
+
+#### AI 音乐
+
+```bash
+npx skills add xiongxianzhu/xskills --skill suno-lyric-creator -g -y
+npx skills add xiongxianzhu/xskills --skill music-mv-storyboard -g -y
+```
+
 ## 卸载
 
 使用 `npx skills remove` 卸载已安装技能，将示例中的 `api-docs` 替换为要卸载的技能名称。
