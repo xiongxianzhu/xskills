@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>液态玻璃融合 · 底部标签栏</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f3f6f7; color: #102c39; font: 15px/1.55 system-ui, "Microsoft YaHei", sans-serif }
+  main { width: min(760px, 100% - 32px); margin: 5vh auto 32px }
+  header, .choice, .controls, .readout, footer, .tabs { display: flex; align-items: center; gap: 8px }
+  header, .readout, footer { justify-content: space-between }
+  header, footer, .controls { flex-wrap: wrap; gap: 16px }
+  h1 { font-size: clamp(22px, 4vw, 30px); margin: 0; letter-spacing: -.03em }
+  button, input { color: inherit; font: inherit; cursor: pointer; touch-action: manipulation }
+  button { border: none; min-height: 44px; padding: 0 18px; background: none; border-radius: 50px }
+  button:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible { outline: 3px solid #08749a; outline-offset: 3px }
+  .choice { background: #dfe9ec; border-radius: 40px; padding: 4px; gap: 4px }
+  .choice [aria-pressed="true"] { background: #fff; box-shadow: 0 2px 5px #112f401c }
+  .scene { overflow: hidden; position: relative; height: 360px; border-radius: 24px; margin: 20px 0; background: #123e58 }
+  #art { position: absolute; left: 50%; transform: translateX(-50%); width: 760px; height: 360px; pointer-events: none }
+  .title { position: absolute; top: 18px; left: clamp(18px,5vw,40px); color: #103345 }
+  .title small { display: block; font-weight: 560; letter-spacing: .16em }
+  .title strong { display: grid; font: 600 36px/1.35 "Songti SC","SimSun",serif; letter-spacing: .08em }
+  .title strong span { grid-area: 1 / 1 }
+  .tabs { position: absolute; left: 50%; top: 270px; transform: translate(-50%,-50%); gap: 16px; color: white }
+  .tabs button { width: 80px; height: 80px; padding: 0; border-radius: 50%; display: flex; justify-content: center; align-items: center; flex-direction: column; gap: 3px; position: relative; font-size: 14px; font-weight: 600; text-shadow: 0 1px 3px #002236 }
+  .tabs.pills button { width: 120px; height: 68px; border-radius: 34px; flex-direction: row; gap: 8px }
+  .tabs svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+  .tabs button { --weight: 0; color: rgb(255 calc(255 - 13 * var(--weight)) calc(255 - 105 * var(--weight))) }
+  .tabs button::after { content: ""; position: absolute; width: 16px; height: 3px; background: currentColor; border-radius: 3px; left: calc(50% - 8px); bottom: 9px; opacity: var(--weight); transform: scaleX(var(--weight)) }
+  .tabs button:focus-visible { outline-color: white }
+  .controls { gap: 16px 32px; margin: 0 4px }
+  label { flex: 1 1 235px; min-width: 0 }
+  output { font-variant-numeric: tabular-nums; color: #126081; font-weight: 600 }
+  input { margin: 0; width: 100%; height: 36px; accent-color: #0d607c; display: block; touch-action: pan-y }
+  footer { margin-top: 12px; color: #415966; font-size: 14px }
+  #replay { color: white; background: #10384c; font-weight: 600 }
+  #replay:disabled { opacity: .6; cursor: default }
+  @media (max-width: 500px) { main { margin-top: 16px } .scene { margin: 16px 0 } }
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    #lens { display: none }
+    .tabs button { background: #10364c; border: 1px solid currentColor; text-shadow: none }
+    .tabs [aria-selected="true"] { border-width: 3px }
+    .title { background: #ecf7fa; padding: 4px 12px; border-radius: 12px }
+  }
+</style>
+<main>
+  <header>
+    <h1>液态玻璃融合</h1>
+    <div class="choice" role="group" aria-label="轮廓形状">
+      <button aria-pressed="true">圆形</button><button aria-pressed="false">胶囊</button>
+    </div>
+  </header>
+  <section class="scene" aria-label="底部标签栏示例">
+    <svg id="art" viewBox="0 0 760 360" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- 局部坐标。水滴是同一块玻璃内的厚度变化，不加入成桥轮廓。 -->
+        <path id="drop" fill="black"/>
+        <filter id="fusion" x="196" y="170" width="368" height="200"
+                filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <!-- 合并两个固定轮廓。只有 SourceAlpha 参与成桥。 -->
+          <feGaussianBlur in="SourceAlpha" id="rangeBlur" stdDeviation="4.5" result="density"/>
+          <feColorMatrix in="density" type="matrix" values="
+            0 0 0 0 0
+            0 0 0 0 0
+            0 0 0 0 0
+            0 0 0 24 -7.18" result="bridge"/>
+          <feComposite in="SourceAlpha" in2="bridge" operator="over" result="mask"/>
+
+          <!-- 水滴先裁进共享轮廓，再混合高度。所有区域共用一次背景采样。 -->
+          <feImage href="#drop" x="196" y="170" width="368" height="200" result="mass"/>
+          <feComposite in="mass" in2="mask" operator="in" result="liquid"/>
+          <feGaussianBlur in="mask" stdDeviation="3.5" result="shell"/>
+          <feGaussianBlur in="liquid" stdDeviation="3" result="bulge"/>
+          <feComposite in="shell" in2="bulge" operator="arithmetic" k2=".70" k3=".30" result="height"/>
+          <!-- 从统一高度场取中心差分，分别写入 R 和 G。 -->
+          <feOffset in="height" dx="-2" result="right"/>
+          <feOffset in="height" dx="2" result="left"/>
+          <feComposite in="right" in2="left" operator="arithmetic" k2=".5" k3="-.5" k4=".5" result="dx"/>
+          <feColorMatrix in="dx" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="red"/>
+          <feOffset in="height" dy="-2" result="below"/>
+          <feOffset in="height" dy="2" result="above"/>
+          <feComposite in="below" in2="above" operator="arithmetic" k2=".5" k3="-.5" k4=".5" result="dy"/>
+          <feColorMatrix in="dy" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" result="green"/>
+          <feComposite in="red" in2="green" operator="arithmetic" k2="1" k3="1" result="normal"/>
+
+          <!-- 同一张底图，同一坐标系，整组只做一次位移。 -->
+          <feImage id="texture" x="196" y="170" width="368" height="200" preserveAspectRatio="none" result="scene"/>
+          <feDisplacementMap in="scene" in2="normal" xChannelSelector="R" yChannelSelector="G" scale="19" result="bend"/>
+          <feComposite in="bend" in2="mask" operator="in" result="glass"/>
+          <feFlood flood-color="#9ce3ed" flood-opacity=".065" result="tint"/>
+          <feComposite in="tint" in2="mask" operator="in" result="body"/>
+          <feFlood flood-color="#17ddd7" flood-opacity=".29" result="aqua"/>
+          <feComposite in="aqua" in2="liquid" operator="in" result="glow"/>
+          <feOffset in="liquid" dx="1.4" dy="2" result="under"/>
+          <feComposite in="liquid" in2="under" operator="out" result="cap"/>
+          <feFlood flood-color="#bffffc" flood-opacity=".48" result="reflect"/>
+          <feComposite in="reflect" in2="cap" operator="in" result="shine"/>
+          <feSpecularLighting in="bulge" surfaceScale="5" specularConstant=".80" specularExponent="35" lighting-color="#efffff" result="spark">
+            <feDistantLight azimuth="238" elevation="42"/>
+          </feSpecularLighting>
+          <feComposite in="spark" in2="liquid" operator="in" result="glint"/>
+          <feOffset in="mask" dx="1" dy="1.6" result="shift"/>
+          <feComposite in="mask" in2="shift" operator="out" result="lit"/>
+          <feFlood flood-color="#ffffff" flood-opacity=".96" result="white"/>
+          <feComposite in="white" in2="lit" operator="in" result="light"/>
+          <feMorphology in="mask" operator="erode" radius="1" result="core"/>
+          <feComposite in="mask" in2="core" operator="out" result="edge"/>
+          <feFlood flood-color="#d9faff" flood-opacity=".45" result="pale"/>
+          <feComposite in="pale" in2="edge" operator="in" result="rim"/>
+          <feOffset in="shell" dy="5" result="shadow"/>
+          <feMerge>
+            <feMergeNode in="shadow"/><feMergeNode in="glass"/><feMergeNode in="body"/>
+            <feMergeNode in="glow"/><feMergeNode in="shine"/><feMergeNode in="glint"/>
+            <feMergeNode in="rim"/><feMergeNode in="light"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <g id="day">
+        <rect width="760" height="170" fill="#b7e1e5"/>
+        <circle cx="473" cy="68" r="37" fill="#fff8d7"/>
+        <path d="M0 118L128 88 241 126 321 96 389 123 457 93 536 127 643 47 760 86V172H0Z" fill="#80bbc4"/>
+        <path d="M0 95L117 116 183 98 327 142 420 110 488 133 623 94 760 49V172H0Z" fill="#468e9f"/>
+        <path d="M0 97L244 129 339 160 433 140 524 146 675 87 760 110V172H0Z" fill="#225e76"/>
+      </g>
+      <g id="dusk" opacity="0">
+        <rect width="760" height="170" fill="#ffcfb1"/>
+        <circle cx="458" cy="117" r="47" fill="#fff7dc"/>
+        <path d="M0 96Q132 57 269 126T555 118T760 122V170H0Z" fill="#c4807d"/>
+        <path d="M0 126Q138 82 291 145T550 145T760 132V170H0Z" fill="#654f68"/>
+        <path d="M0 154Q179 106 303 153T610 150T760 151V170H0Z" fill="#2f425b"/>
+      </g>
+      <g fill="none" stroke="#164055" stroke-width="2" stroke-linecap="round">
+        <path d="M362 51q6 0 10 5 4-7 12-8m10-16q4 0 7 4 3-5 8-6m-64 34q4 0 7 3 1-3 6-4"/>
+      </g>
+      <image id="sea" x="0" y="170" width="760" height="200"/>
+      <g id="lens" filter="url(#fusion)">
+        <rect x="292" y="230" width="80" height="80" rx="40"/>
+        <rect x="388" y="230" width="80" height="80" rx="40"/>
+      </g>
+    </svg>
+    <div class="tabs" role="tablist" aria-label="海岸时刻">
+      <button id="peak" role="tab" aria-controls="view" aria-selected="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 10 5l8 14H2Zm11-9 3-4 6 13h-4M7 11l3 2 3-2"/></svg>晨山
+      </button>
+      <button id="tide" role="tab" aria-controls="view" aria-selected="false" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h20M6 13a6 6 0 0 1 12 0M5 17h14m-10 4h6M12 1v2m8 1-2 2M4 4l2 2"/></svg>暮海
+      </button>
+    </div>
+    <div class="title" id="view" role="tabpanel" aria-labelledby="peak" tabindex="0">
+      <small>海岸手记</small><strong aria-hidden="true"><span>晨山</span><span>暮海</span></strong>
+    </div>
+  </section>
+  <div class="controls">
+    <label><span class="readout">融合范围 <output id="amount" for="range" aria-live="off"></output></span>
+      <input id="range" type="range" min="0" max="16" step=".1" value="4.5" aria-label="融合范围，像素">
+    </label>
+    <label><span class="readout">阻尼比 ζ <output id="ratio" for="damping"></output></span>
+      <input id="damping" type="range" min=".15" max="1.5" step=".01" value=".62" aria-label="阻尼比">
+    </label>
+  </div>
+  <footer><span id="hint">点击底部标签，观察水滴流向另一侧。</span><button id="replay">切换标签</button></footer>
+</main>
+<script>
+  'use strict';
+  const get = id => document.getElementById(id);
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const shapes = [...document.querySelectorAll('.choice button')];
+  const range = get('range'), damping = get('damping');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const solid = matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)');
+
+  // 背景和滤镜只共享一份图案数据。滤镜输入裁到局部坐标，避免逐帧复制整屏。
+  const stripes = Array.from({length: 57}, (_, i) => {
+    const x = 18 * i - 228;
+    return '<path d="M' + x + ' 200l212 -200" stroke="' +
+      (i % 4 === 0 ? '#73bfc9' : '#458198') + '" stroke-width="' + (i % 4 === 0 ? 2 : 1.3) + '"/>';
+  }).join('');
+  function water(left, width) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + left + ' 0 ' + width +
+      ' 200" width="' + width + '" height="200"><rect width="760" height="200" fill="#0e3951"/>' +
+      stripes + '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  get('sea').setAttribute('href', water(0, 760));
+  get('texture').setAttribute('href', water(196, 368));
+
+  const rest = 4.5, peak = 14, omega = 19;
+  let x = +range.value, velocity = 0, goal = rest, raf = 0, last = 0, elapsed = 0;
+  let returning = false, below = false;
+  // 目标索引属于交互状态。位置、速度和滞后的尾部属于连续的视觉状态。
+  let target = 0, pos = 0, speed = 0, tail = 0, pill = false;
+  const titles = document.querySelectorAll('.title strong span');
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function smooth(t) {
+    t = clamp(t, 0, 1);
+    return t*t*(3 - 2*t);
+  }
+  function paintDrop() {
+    const pitch = pill ? 136 : 96;
+    const cx = 184 + (pos - .5) * pitch;
+    const half = pill ? 55 : 36, radius = pill ? 29 : 36;
+    // 两侧端点连续变化。滞后量过零时先恢复对称，再朝反向拉长。
+    const lag = clamp((pos - tail) * pitch, -32, 32);
+    const left = Math.max(0, lag), right = Math.max(0, -lag);
+    const a = cx - half - left * 1.25 - right * .3;
+    const b = cx + half + right * 1.25 + left * .3;
+    const h = radius * (2 * half) / (b - a);
+    const flat = (half - radius) * (1 - .75 * Math.abs(lag)/32);
+    const topL = cx - flat, topR = cx + flat;
+    const dxL = .5523 * (topL - a), dxR = .5523 * (b - topR);
+    const dyL = .5523 * h * (1 - .92 * left/32);
+    const dyR = .5523 * h * (1 - .92 * right/32);
+    // 一条闭合曲线。前缘圆润，尾部收尖，横向拉伸时压低高度。
+    get('drop').setAttribute('d', [
+      'M',a,100,
+      'C',a,100-dyL,topL-dxL,100-h,topL,100-h,
+      'H',topR,'C',topR+dxR,100-h,b,100-dyR,b,100,
+      'C',b,100+dyR,topR+dxR,100+h,topR,100+h,
+      'H',topL,'C',topL-dxL,100+h,a,100+dyL,a,100,'Z'
+    ].join(' '));
+    const mix = smooth(.75 * pos + .25 * tail);
+    tabs.forEach((tab, i) => {
+      const weight = i ? mix : 1 - mix;
+      tab.style.setProperty('--weight', weight);
+      titles[i].style.opacity = weight;
+    });
+    get('dusk').setAttribute('opacity', mix);
+  }
+  function paint(value) {
+    const sigma = clamp(value, 0, 16);
+    get('rangeBlur').setAttribute('stdDeviation', sigma.toFixed(3));
+    range.value = sigma;
+    get('amount').textContent = sigma.toFixed(1) + ' px';
+    paintDrop();
+  }
+  function stop(value) {
+    cancelAnimationFrame(raf);
+    raf = velocity = speed = 0;
+    pos = tail = target;
+    paint(x = value);
+  }
+  function step(time) {
+    let dt = clamp((time - last) / 1000, 0, .05);
+    last = time;
+    elapsed += dt;
+    const zeta = damping.valueAsNumber;
+    const travelZeta = clamp(.75 + .28 * (zeta - .62), .72, 1.05);
+    // 融合范围控制连通性，位置弹簧单独驱动同一滴水跨过桥颈。
+    while (dt > 0) {
+      const h = Math.min(1 / 240, dt);
+      velocity += ((goal - x) * omega ** 2 - 2 * zeta * omega * velocity) * h;
+      x += velocity * h;
+      const open = returning ? 1 : smooth((x - 5) / 7);
+      const w = 9.2;
+      speed += ((target - pos) * w*w * open - 2 * travelZeta * w * speed) * h;
+      pos += speed * h;
+      tail += (pos - tail) * (1 - Math.exp(-h / .078));
+      dt -= h;
+      if (returning && x < 6) below = true;
+      if (!returning && x < 13 && velocity < 0) velocity = 0;
+      // 演示低阻尼时也不允许断开的液桥反复接通。
+      if (below && x > 6) { x = 6; velocity = 0; }
+    }
+    // 尾部已越过间隙才能收颈，低阻尼下也不要在水滴中途断桥。
+    if (!returning && Math.abs(target - pos) < .10 && Math.abs(target - tail) < .19) {
+      returning = true;
+      goal = rest;
+    }
+    const landed = Math.abs(target-pos)<.001 && Math.abs(speed)<.02 && Math.abs(target-tail)<.002;
+    if ((returning && landed && Math.abs(x - rest) < .04 && Math.abs(velocity) < .6) || elapsed > 3) {
+      stop(rest);
+      return;
+    }
+    paint(x);
+    raf = requestAnimationFrame(step);
+  }
+  function pulse() {
+    if (solid.matches || reduced.matches) return stop(rest);
+    cancelAnimationFrame(raf);
+    // 从实际可见范围重定向。快速反向时，余速不能让尚未断开的桥先断再接。
+    x = clamp(x, 0, 16);
+    const margin = Math.max(0, x - 10); // 10 px 处两种轮廓均稳定连通
+    velocity = clamp(velocity, -.4 * omega * margin, omega * (16 - x));
+    goal = peak;
+    returning = below = false;
+    elapsed = 0;
+    last = performance.now();
+    raf = requestAnimationFrame(step);
+  }
+  function select(index) {
+    if (target === index) return;
+    target = index;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+    });
+    get('view').setAttribute('aria-labelledby', tabs[index].id);
+    pulse();
+  }
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => select(i);
+    tab.onkeydown = e => {
+      const dest = {ArrowLeft: 1-i, ArrowRight: 1-i, Home: 0, End: 1}[e.key];
+      if (dest === undefined) return;
+      e.preventDefault();
+      select(dest);
+      tabs[dest].focus();
+    };
+  });
+  // 外形选择只切换测试夹具。融合过程中不写入任何位置或尺寸。
+  shapes.forEach((button, mode) => button.onclick = () => {
+    if (pill === !!mode) return;
+    pill = !!mode;
+    shapes.forEach((b, i) => b.setAttribute('aria-pressed', String(mode === i)));
+    document.querySelector('.tabs').classList.toggle('pills', !!mode);
+    const w = mode ? 120 : 80, h = mode ? 68 : 80;
+    [...get('lens').children].forEach((rect, i) => {
+      const dims = {x: i ? 388 : 372-w, y: 270-h/2, width: w, height: h, rx: h/2};
+      for (const [attr, value] of Object.entries(dims)) rect.setAttribute(attr, value);
+    });
+    paint(x);
+  });
+  range.oninput = () => {
+    // 手动检查轮廓时保持当前水滴的位置，避免抢占时闪到终点。
+    cancelAnimationFrame(raf);
+    raf = velocity = speed = 0;
+    paint(x = range.valueAsNumber);
+  };
+  range.onchange = () => {
+    if (Math.abs(target-pos) > .001 || Math.abs(target-tail) > .002) pulse();
+  };
+  damping.oninput = () => { get('ratio').textContent = damping.valueAsNumber.toFixed(2); };
+  get('replay').onclick = () => select(1-target);
+  function preferences() {
+    const disabled = solid.matches || reduced.matches;
+    if (disabled) stop(rest);
+    range.disabled = solid.matches;
+    damping.disabled = disabled;
+    get('hint').textContent = solid.matches ? '已使用实色背板。' : reduced.matches ?
+      '已减少动态效果，可手动检查静态轮廓。' : '点击底部标签，观察水滴流向另一侧。';
+  }
+  reduced.addEventListener('change', preferences);
+  solid.addEventListener('change', preferences);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && raf) stop(rest); });
+  damping.oninput();
+  paint(x);
+  preferences();
+</script>
+</html>
