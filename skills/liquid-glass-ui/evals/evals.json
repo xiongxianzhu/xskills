@@ -1,0 +1,106 @@
+{
+  "skill_name": "liquid-glass-ui",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "explicit-web-implementation",
+      "prompt": "$liquid-glass-ui 用原生 HTML、CSS 和 JS 写一个可直接打开的画廊。画面用本地绘制的海浪，悬浮工具栏能切换昼夜、收藏，还能看清下面的波纹。",
+      "expected_output": "交付可独立运行的网页，工具栏随画面取色，保留清晰的波纹与可操作的控件。",
+      "assertions": [
+        "昼夜切换和收藏按钮均有可见的状态变化，键盘也能操作",
+        "背景波纹透过玻璃中心依然清楚，边缘局部折射，反光随环境或指针变化",
+        "玻璃不使用磨砂、雾化或渐变填充，文字和图标不随背景扭曲",
+        "说明实际检查过的交互和未验证项，不把静态代码检查当成浏览器实测"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "desktop-refactor",
+      "should_trigger": true,
+      "prompt": "把桌面编辑器的工具栏改成 Liquid Glass。现有三个按钮分别调用 save()、exportFile()、settings()，有对应快捷键。窗口缩到 720×480、文字调到 150% 且左侧栏展开时，导出和设置会叠在一起。先给重构方案。",
+      "expected_output": "给出保留命令绑定的布局调整方案和小窗口回归检查步骤。",
+      "assertions": [
+        "按侧栏展开后的可用宽度和文字实际占用空间决定何时换行或收起次要操作",
+        "三个命令和快捷键保留，收起的命令仍可通过鼠标和键盘访问",
+        "按给定窗口、字号和侧栏条件检查独立点击区域、焦点顺序及浮层遮挡",
+        "仅提供方案，不宣称已修改或运行桌面应用"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "mobile-design",
+      "should_trigger": true,
+      "prompt": "给手机读书应用设计一条液态玻璃底栏，包含目录、进度和笔记。写笔记时会弹出键盘，正文可以左右滑动翻页。只给设计稿说明。",
+      "expected_output": "说明阅读、拖动进度和输入笔记三种状态下的布局与触控行为。",
+      "assertions": [
+        "底栏避让系统手势区和软键盘，正文末行、输入框与提交操作可见",
+        "进度拖动与正文翻页有明确的手势归属，操作不依赖悬停",
+        "正文保留稳定可读的底色，说明玻璃控件在明暗背景上的选中或按压反馈"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "explicit-review-only",
+      "prompt": "$liquid-glass-ui 只审查这段悬浮按钮代码，不写文件。按钮浮在用户照片上，样式是 .save { color: white; background: transparent; backdrop-filter: blur(22px); outline: none; }，没有其他焦点样式。",
+      "expected_output": "按影响排序说明焦点、对比度和材质问题，给出定位依据、修复建议及复验方法。",
+      "assertions": [
+        "指出缺少可见焦点、浅色照片上的白字风险及大范围模糊造成的雾化",
+        "说明如何用键盘和明暗照片复验，不虚构照片对比度数值或实测结果",
+        "只输出审查意见，不修改文件"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "accessible-fallback",
+      "should_trigger": true,
+      "prompt": "液态玻璃导航跟随指针发光，在低性能设备上掉帧。请分别说明不支持背景采样、开启减少动态效果、开启降低透明度时怎么处理。",
+      "expected_output": "按三种条件分别降级，保留标识、选中状态、焦点和全部导航操作。",
+      "assertions": [
+        "采样不可用时移除折射依赖，用清透着色与局部反光或实色承载，不以模糊模拟折射",
+        "减少动态效果时停用跟随和持续动画，仍提供即时状态反馈",
+        "降低透明度时提供可读的实色表面，多个条件同时成立时保留各项无障碍要求"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "exclude-material-illustration",
+      "should_trigger": false,
+      "prompt": "帮我写一段液态玻璃材质的海螺摆件产品摄影提示词，背景是蓝色丝绒。",
+      "expected_output": "按产品摄影任务写提示词，不自动调用界面设计 Skill。",
+      "assertions": [
+        "围绕海螺材质、布光和构图作答，不添加界面组件、交互或跨平台规范"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "eval_name": "exclude-frosted-ui",
+      "should_trigger": false,
+      "prompt": "请用 CSS 做一张磨砂玻璃登录卡片，背景要模糊到看不清后面的字，别加折射和高光。",
+      "expected_output": "按指定的磨砂风格处理，不自动调用清透液态玻璃 Skill。",
+      "assertions": [
+        "尊重用户要求的模糊效果，不擅自替换成透明折射或添加高光"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "eval_name": "toolbar-hit-area-spacing",
+      "should_trigger": true,
+      "prompt": "液态玻璃工具栏只有 156 CSS px 可用，左右各留 8，三个图标都是 20，按钮间留 8。鼠标模式点击区宽 36，触屏模式宽 44。两种模式都能放下吗？如果不够，怎样保留三个操作？",
+      "expected_output": "以完整点击区计算，鼠标模式需 140 CSS px，触屏模式需 164 CSS px。指出触屏缺 8 CSS px，并给出不压缩热区的布局方案。",
+      "assertions": [
+        "使用三个点击区、两个按钮间隔和两侧留白，未把图标宽度当作按钮宽度",
+        "区分鼠标剩余 16 CSS px 和触屏短缺 8 CSS px",
+        "提出换行或将两个次要操作收入一个更多菜单等确实能放下的方案，保留三个操作及独立热区",
+        "没有假设用等宽的更多按钮替换一个按钮就能节省宽度"
+      ],
+      "files": []
+    }
+  ]
+}

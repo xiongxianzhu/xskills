@@ -1,6 +1,6 @@
 # xskills
 
-> 面向智能体的技能与提示词集合，包含 32 个可安装技能（通用 11 个、AI 漫剧 19 个、AI 音乐 2 个），另有 1 个内部技能模板。
+> 面向智能体的技能与提示词集合，包含 33 个可安装技能（通用 12 个、AI 漫剧 19 个、AI 音乐 2 个），另有 1 个内部技能模板。
 
 通过 `npx skills` 安装所需技能，从对应的 `SKILL.md` 进入工作流程。`prompts/` 中的提示词可直接复制使用。
 
@@ -17,6 +17,7 @@
 
 - [api-docs Skill 入口](skills/api-docs/SKILL.md): API 文档技能的使用场景与工作流索引
 - [prd-creator Skill 入口](skills/prd-creator/SKILL.md): PRD / 需求文档技能的使用场景与工作流索引
+- [liquid-glass-ui Skill 入口](skills/liquid-glass-ui/SKILL.md) 设计、实现、重构和审查 Web、桌面与移动应用的液态玻璃 UI/UX
 - [visual-style-dna Skill 入口](skills/visual-style-dna/SKILL.md): 从参考图提取七层视觉风格 DNA，编写可迁移到新主题的提示词
 - [agnes-image Skill 入口](skills/agnes-image/SKILL.md): Agnes Image 2.1 Flash 文生图 / 图生图技能的用法与约束
 - [agnes-video Skill 入口](skills/agnes-video/SKILL.md): Agnes-Video-V2.0 文生 / 图生 / 多图 / 关键帧视频技能（异步任务式）的用法与约束
@@ -66,6 +67,10 @@
 
 - [API 文档编写规范](skills/api-docs/references/specification.md): 小节结构、参数表约定与禁止省略规则
 - [PRD 模板与撰稿细则](skills/prd-creator/references/template.md): PRD 结构、表述规范与输出路径建议
+- [液态玻璃材质](skills/liquid-glass-ui/references/glass-material.md) 清透背板、边缘重采样、局部反光与性能降级
+- [液态玻璃间距规范](skills/liquid-glass-ui/references/spacing.md) 控件间距、点击区域、工具栏宽度计算与拥挤布局复验
+- [液态玻璃平台适配](skills/liquid-glass-ui/references/web.md) Web 实现、[桌面应用](skills/liquid-glass-ui/references/desktop.md)窗口与输入、[移动应用](skills/liquid-glass-ui/references/mobile.md)安全区与手势
+- [液态玻璃验收](skills/liquid-glass-ui/references/accessibility.md) 合成对比度、焦点、触控区域与辅助功能偏好
 - [项目文档结构规范](skills/docs-writer/references/templates.md): README、部署、架构、技术栈、任务清单、数据库设计及其他技术文档的职责、结构与验收要求
 - [技术文档写作规范](skills/docs-writer/references/style-guide.md): 信息取舍、简洁措辞、格式、命令示例、README 头部与校对清单
 - [Agnes Image API 参考](skills/agnes-image/references/api.md): 端点、参数、四种调用、响应与常见错误
@@ -132,6 +137,7 @@
 
 ## Examples
 
+- [液态玻璃 UI/UX 行为评估](skills/liquid-glass-ui/evals/evals.json) 跨端任务、只读审查、效果降级与触发边界
 - [参考图风格 DNA 示例](skills/visual-style-dna/references/style.json): 从一张信息图提取的七层风格档案，包含实测配色占比与可复用的提示词种子
 - [国漫 CG 美女封面完整示例](skills/ai-drama/guofeng-beauty-cover/references/example.md): 灰蓝柔光仙侠女主超近景，展示固定结构与皮肤、眼眉、唇部细节
 - [Seedance 完整示例](skills/ai-drama/seedance-storyboard/references/examples.md): 角色一镜到底、30 秒动作分段、精确字幕和 2.5 局部编辑
