@@ -202,6 +202,12 @@ npx skills add xiongxianzhu/xskills --skill music-mv-storyboard -g -y
 | [diagram-design](https://skills.sh/cathrynlavery/diagram-design/diagram-design) | 单文件 HTML/SVG 图表生成：27 种图型，品牌风格引导，语义模式驱动 |
 | [archify](https://github.com/tt-a1i/archify) | 生成可交互的架构、流程、时序与数据流图，输出可独立打开的 HTML |
 | [humanizer](https://github.com/blader/humanizer) | 去除 AI 腔：按维基「AI 写作迹象」35 种模式把文本改写为自然人写作风格，不改变原意与事实 |
+| [in-your-own-words](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md) | 用自己的话复述用户目标和要解决的问题，核对双方理解是否一致 |
+| [reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md) | 结合项目资料和相邻领域的专业术语，辨析问题并重写需求描述 |
+| [sharpen](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md) | 保持任务范围不变，补充一手资料、专业方法和验证标准，重写提示词 |
+| [correct](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md) | 找出智能体反复犯的错误，用架构、类型、静态检查或测试防止重犯 |
+| [figure-it-out](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md) | 为陌生的复杂任务设计分阶段流程，逐步验证假设并记录决策 |
+| [show-me-your-work](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md) | 用 TSV 记录关键决策、理由、证据和结果，方便复核长时间或无人值守的任务 |
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -g -y
@@ -237,6 +243,12 @@ npx skills add heydamir/unslop --skill unslop -g -y
 npx skills add cathrynlavery/diagram-design --skill diagram-design -g -y
 npx skills add tt-a1i/archify --skill archify -g -y
 npx skills add blader/humanizer --skill humanizer -g -y
+npx skills add cursor/plugins --skill in-your-own-words -g -y
+npx skills add cursor/plugins --skill reframe -g -y
+npx skills add cursor/plugins --skill sharpen -g -y
+npx skills add cursor/plugins --skill correct -g -y
+npx skills add cursor/plugins --skill figure-it-out -g -y
+npx skills add cursor/plugins --skill show-me-your-work -g -y
 ```
 
 `ui-ux-pro-max` 使用官方 CLI 全局安装到 `~/.agents/skills/`，可跨项目使用。搜索脚本需要 Python 3：
