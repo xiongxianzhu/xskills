@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>果冻显像 · 关键帧预览</title>
+<style>
+  :root {
+    --ink:#f7f4ed;
+    --muted:#afaca5;
+    --accent:#ffe8bf;
+    --inset:clamp(12px,1.4vw,32px);
+    --rail:clamp(126px,11.2vw,196px);
+    font:15px/1.4 "Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;
+    color:var(--ink);
+    background:#141414;
+    font-variant-numeric:tabular-nums;
+  }
+  * {box-sizing:border-box}
+  body {
+    margin:0 auto;
+    height:100vh;
+    height:100dvh;
+    min-height:245px;
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr);
+    padding:0 var(--inset) var(--inset);
+  }
+  h1,figure {margin:0}
+  button,a {
+    font:inherit;
+    color:inherit;
+    padding:0;
+    background:none;
+    border:0;
+    cursor:pointer;
+    text-decoration:none;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+  button:disabled {cursor:default;opacity:.32}
+  :focus-visible {outline:2px solid white;outline-offset:-2px}
+  header {
+    min-width:0;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(16em,31vw) minmax(0,1fr);
+    align-items:center;
+    gap:12px;
+    min-height:clamp(68px,7.2vh,90px);
+    padding:9px 0;
+  }
+  h1,.stepper,.tools,.stamp {
+    display:flex;
+    align-items:center;
+    min-width:0;
+    white-space:nowrap;
+  }
+  h1 {font-size:1.08rem;font-weight:600;gap:10px;letter-spacing:.03em}
+  h1 small {font-size:.85rem;font-weight:400;color:var(--muted)}
+  .mark {
+    width:23px;height:23px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:2px;
+    flex:none;
+  }
+  .mark i {border-radius:3px;background:var(--accent)}
+  .mark i:nth-child(2) {transform:translate(1px,-1px);background:#fffcf4}
+  .mark i:nth-child(3) {background:#ad9777}
+  .mark i:last-child {background:#ddc9a9}
+  .stepper {gap:12px;justify-content:space-between}
+  .stepper button,.tools>* {
+    display:flex;
+    flex:none;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    min-height:42px;
+    background:#292826;
+  }
+  .stepper button {width:44px}
+  .tools {justify-self:end;gap:8px;font-size:.9rem;font-weight:500}
+  .tools>* {gap:7px;padding:0 12px}
+  .tools>*:hover,.stepper button:enabled:hover {background:#3a3731}
+  .tools>*:active,.stepper button:enabled:active {background:#4c453a}
+  #zoom[aria-pressed="true"] {background:var(--accent);color:#211e19}
+  #zoom[aria-pressed="true"] .plus {display:none}
+  #zoomText {min-width:4em}
+  .stamp {gap:12px;justify-content:center;overflow:hidden}
+  #clock {font-weight:600;color:var(--accent);font-family:Consolas,monospace}
+  #name {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  svg {fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  main {
+    min-height:0;
+    min-width:0;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) var(--rail);
+    grid-template-rows:minmax(0,1fr);
+    gap:var(--inset);
+  }
+  figure {position:relative;min-width:0;min-height:0;overflow:hidden;user-select:none}
+  figure.enlarged {cursor:grab;touch-action:none}
+  figure.enlarged:active {cursor:grabbing}
+  figure img {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:contain;
+    cursor:zoom-in;
+    touch-action:manipulation;
+    -webkit-user-drag:none;
+  }
+  figure.enlarged img {transform:translate(var(--x),var(--y)) scale(var(--scale));cursor:inherit}
+  #rail {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-height:0;
+    min-width:0;
+    overflow:hidden auto;
+    padding-right:7px;
+    scrollbar-width:thin;
+    scrollbar-color:#56534e transparent;
+    overscroll-behavior:contain;
+    scroll-padding:5px;
+  }
+  #rail button {flex:none;border-radius:6px;min-width:0;padding:2px;color:var(--muted)}
+  #rail img {
+    display:block;
+    width:100%;
+    aspect-ratio:16/9;
+    border:2px solid transparent;
+    border-radius:6px;
+    padding:2px;
+    opacity:.76;
+  }
+  #rail span {display:flex;justify-content:space-between;gap:6px;font-size:.82rem;margin:3px 5px}
+  #rail b {font-weight:400;opacity:.7}
+  #rail button:hover img,#rail [aria-current] img {opacity:1}
+  #rail button:hover {color:var(--ink)}
+  #rail button[aria-current] {color:var(--accent)}
+  #rail button[aria-current] img {border-color:var(--accent)}
+  @media (max-aspect-ratio:3/2) {
+    main {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+    #rail {flex-direction:row;overflow:auto hidden;padding:0 0 6px}
+    #rail button {width:clamp(125px,16vw,180px)}
+  }
+  @media (max-width:1050px) {
+    h1 small,#zoomText {display:none}
+    #zoom {width:42px;padding:0}
+    .stamp {flex-direction:column;align-items:stretch;text-align:center;gap:1px}
+    #clock {font-size:.87rem}
+    #name {font-size:.92rem}
+    header {grid-template-columns:1fr minmax(0,1.6fr) 1fr}
+  }
+  @media (max-width:650px) {
+    h1 {display:none}
+    header {grid-template-columns:minmax(0,1fr) auto;gap:10px}
+    .stepper {gap:6px}
+    #open {padding:0 10px;gap:4px;font-size:.84rem}
+  }
+  @media (max-width:395px) {
+    #open svg,#open span {display:none}
+    #open {min-width:42px}
+    .stepper button {width:40px}
+  }
+  @media (max-height:480px) {
+    :root {--inset:8px;--rail:116px}
+    header {min-height:54px;padding:6px 0}
+    #rail {gap:4px}
+  }
+</style>
+<header>
+  <h1><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>果冻显像<small>关键帧预览</small></h1>
+  <div class="stepper">
+    <button id="prev" aria-label="上一帧" title="上一帧（←）">
+      <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+    <div class="stamp" aria-live="polite" aria-atomic="true"><span id="clock"></span><span id="name"></span></div>
+    <button id="next" aria-label="下一帧" title="下一帧（→）">
+      <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="tools">
+    <button id="zoom" aria-pressed="false" aria-label="局部放大" title="双击画面可放大或还原，放大后拖动查看细节">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+      <span id="zoomText">局部放大</span>
+    </button>
+    <a id="open" target="_blank" rel="noopener" aria-label="查看 4K 原帧" title="在新标签页查看 3840 × 2160 原帧">4K<span>原帧</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+  </div>
+</header>
+<main>
+  <figure id="screen" aria-label="当前关键帧"></figure>
+  <nav id="rail" aria-label="按时间选择关键帧"></nav>
+</main>
+<script>
+  "use strict";
+  const frames = [];
+  const $ = id => document.getElementById(id);
+  const pad = value => String(value).padStart(2, "0");
+  function stamp(seconds) {
+    const cs = Math.round(100 * seconds);
+    return pad(Math.floor(cs / 6000)) + ":" + pad(Math.floor(cs / 100) % 60) + "." + pad(cs % 100);
+  }
+  const rail = $("rail");
+  const thumbs = frames.map((frame, i) => {
+    const button = document.createElement("button");
+    const img = new Image();
+    img.src = frame.thumb;
+    img.alt = "";
+    const caption = document.createElement("span");
+    const order = document.createElement("b");
+    order.textContent = pad(i + 1);
+    caption.append(stamp(frame.time), order);
+    button.title = stamp(frame.time) + "  " + frame.title;
+    button.setAttribute("aria-label", button.title);
+    button.append(img, caption);
+    button.addEventListener("click", () => select(i));
+    button.tabIndex = -1;
+    rail.append(button);
+    return button;
+  });
+  const stage = $("screen");
+  let enlarged = false, panX = 0, panY = 0, drag = null;
+  function fit() {
+    const rect = stage.getBoundingClientRect();
+    const width = Math.min(rect.width, rect.height * 16 / 9);
+    return {rect, width, height:width * 9 / 16, scale:Math.min(5, Math.max(2, 3840 / width))};
+  }
+  function pan(x, y) {
+    const {rect, width, height, scale} = fit();
+    const clamp = (v, limit) => Math.max(-limit, Math.min(limit, v));
+    panX = clamp(x, Math.max(0, width * scale - rect.width) / 2);
+    panY = clamp(y, Math.max(0, height * scale - rect.height) / 2);
+    stage.style.setProperty("--scale", scale);
+    stage.style.setProperty("--x", panX + "px");
+    stage.style.setProperty("--y", panY + "px");
+  }
+  function zoom(enabled, point) {
+    enlarged = enabled;
+    drag = null;
+    if (enabled) {
+      const {rect, scale} = fit();
+      pan(point ? (rect.left + rect.width / 2 - point.clientX) * scale : 0,
+          point ? (rect.top + rect.height / 2 - point.clientY) * scale : 0);
+    }
+    stage.classList.toggle("enlarged", enabled);
+    $("zoom").setAttribute("aria-pressed", String(enabled));
+    $("zoomText").textContent = enabled ? "还原全图" : "局部放大";
+    $("zoom").setAttribute("aria-label", $("zoomText").textContent);
+    $("zoom").title = enabled ? "拖动查看细节，双击画面或按 Esc 还原" : "双击画面可放大或还原，放大后拖动查看细节";
+  }
+  $("zoom").onclick = () => zoom(!enlarged);
+  stage.addEventListener("dblclick", e => zoom(!enlarged, e));
+  stage.addEventListener("dragstart", e => e.preventDefault());
+  stage.addEventListener("pointerdown", e => {
+    if (!enlarged || !e.isPrimary || e.button !== 0) return;
+    stage.setPointerCapture(e.pointerId);
+    drag = {id:e.pointerId, x:e.clientX - panX, y:e.clientY - panY};
+  });
+  stage.addEventListener("pointermove", e => {
+    if (drag && e.pointerId === drag.id) pan(e.clientX - drag.x, e.clientY - drag.y);
+  });
+  stage.addEventListener("lostpointercapture", () => { drag = null; });
+  window.addEventListener("resize", () => { if (enlarged) pan(panX, panY); });
+  let index = -1;
+  function select(i) {
+    if (i < 0 || i >= frames.length || i === index) return;
+    if (enlarged) zoom(false);
+    if (index >= 0 && location.hash !== "#" + (i + 1)) {
+      try { history.replaceState(null, "", "#" + (i + 1)); }
+      catch { /* Some local viewers restrict URL changes. */ }
+    }
+    const focusRail = rail.contains(document.activeElement);
+    if (index >= 0) {
+      thumbs[index].removeAttribute("aria-current");
+      thumbs[index].tabIndex = -1;
+    }
+    index = i;
+    const f = frames[i];
+    const tile = thumbs[i];
+    tile.setAttribute("aria-current", "true");
+    tile.tabIndex = 0;
+    if (focusRail) tile.focus({ preventScroll:true });
+    tile.scrollIntoView({block:"nearest", inline:"nearest"});
+    $("prev").disabled = i === 0;
+    $("next").disabled = i === frames.length - 1;
+    $("clock").textContent = stamp(f.time);
+    $("name").textContent = f.title;
+    $("name").title = f.title;
+    $("open").href = f.src;
+    const small = tile.querySelector("img").cloneNode();
+    small.alt = f.title;
+    $("screen").replaceChildren(small);
+    const original = new Image();
+    original.alt = f.title;
+    original.decoding = "async";
+    original.src = f.src;
+    original.decode().then(() => {
+      if (small.isConnected) small.replaceWith(original);
+    }).catch(() => {
+      if (small.isConnected) $("name").textContent = "原帧未载入，当前为缩略图";
+    });
+  }
+  $("prev").onclick = () => select(index - 1);
+  $("next").onclick = () => select(index + 1);
+  document.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === "Escape" && enlarged) { zoom(false); return; }
+    const target = {ArrowLeft:index-1, ArrowUp:index-1, ArrowRight:index+1, ArrowDown:index+1,
+                    Home:0, End:frames.length-1}[event.key];
+    if (typeof target !== "number") return;
+    event.preventDefault();
+    select(target);
+  });
+  rail.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    if (rail.scrollWidth <= rail.clientWidth || getComputedStyle(rail).flexDirection !== "row") return;
+    event.preventDefault();
+    rail.scrollLeft += event.deltaY * (event.deltaMode === 1 ? 18 : 1);
+  }, {passive:false});
+  function selectHash() {
+    const n = /^#\d+$/.test(location.hash) ? Number(location.hash.slice(1)) : 0;
+    select(n >= 1 && n <= frames.length ? n - 1 : 0);
+  }
+  window.addEventListener("hashchange", selectHash);
+  selectHash();
+  window.addEventListener("load", () => thumbs[index]?.scrollIntoView({block:"nearest", inline:"nearest"}));
+</script>
+</html>
