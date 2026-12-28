@@ -1,6 +1,6 @@
 # xskills
 
-> 面向智能体的技能与提示词集合，包含 30 个可安装技能（通用 10 个、AI 漫剧 18 个、AI 音乐 2 个），另有 1 个内部技能模板。
+> 面向智能体的技能与提示词集合，包含 31 个可安装技能（通用 11 个、AI 漫剧 18 个、AI 音乐 2 个），另有 1 个内部技能模板。
 
 通过 `npx skills` 安装所需技能，从对应的 `SKILL.md` 进入工作流程。`prompts/` 中的提示词可直接复制使用。
 
@@ -21,6 +21,7 @@
 - [agnes-image Skill 入口](skills/agnes-image/SKILL.md): Agnes Image 2.1 Flash 文生图 / 图生图技能的用法与约束
 - [agnes-video Skill 入口](skills/agnes-video/SKILL.md): Agnes-Video-V2.0 文生 / 图生 / 多图 / 关键帧视频技能（异步任务式）的用法与约束
 - [dingtalk-log Skill 入口](skills/dingtalk-log/SKILL.md): 钉钉工作日志生成；口语任务润色为正式编号列表
+- [obsidian-memory Skill 入口](skills/obsidian-memory/SKILL.md): 跨项目记忆检索、决策记录与纠错
 - [cocos-mini-game Skill 入口](skills/cocos-mini-game/SKILL.md): 按请求策划、开发或修改 Cocos Creator 3.8+ 的 2D 小游戏，支持微信与抖音，完整流程按需启用
 - [write-wechat-articles Skill 入口](skills/write-wechat-articles/SKILL.md): 编写简洁的技术、AI 创作实践与提示词分享公众号文章，并生成可复制的 HTML 富文本预览
 - [docs-writer Skill 入口](skills/docs-writer/SKILL.md): 编写 README、部署、架构、技术栈、任务清单与数据库设计文档；基于事实，结构清晰，表达精简
@@ -69,6 +70,8 @@
 - [Agnes Image API 参考](skills/agnes-image/references/api.md): 端点、参数、四种调用、响应与常见错误
 - [Agnes Video API 参考](skills/agnes-video/references/api.md): 异步端点、参数、四种调用、响应、状态与错误码
 - [dingtalk-log 使用说明](skills/dingtalk-log/references/usage.md): 适用场景、输入输出格式、示例与特殊情况
+- [Obsidian 首次使用](skills/obsidian-memory/references/vault.md): 新库初始化、推荐目录、已有库适配与笔记模板
+- [Obsidian 记忆整理](skills/obsidian-memory/references/review.md): 每日增量整理与每周复盘
 - [小游戏趋势调研](skills/cocos-mini-game/references/trend-research.md): 时效、来源层级、事实/推断区分与调研输出结构
 - [小游戏玩法提案](skills/cocos-mini-game/references/game-concept.md): 主题到 2–3 个候选玩法的评分、输出与用户选择门槛
 - [小游戏项目准备与合规](skills/cocos-mini-game/references/project-readiness-and-compliance.md): 双端账号、工具、当前规则、授权与秘密管理检查
