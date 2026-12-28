@@ -54,7 +54,7 @@ npx skills add xiongxianzhu/xskills --skill <技能名> -g -y
 | [`jimeng-split-prompts`](./jimeng-split-prompts/SKILL.md) | 把分镜脚本拆成即梦可生成的短视频提示词（每段 ≤15 秒 ≤2000 字） |
 | [`cover-motion-prompt`](./cover-motion-prompt/SKILL.md) | 读取单张封面，按原图选 9:16 或 16:9，输出 15 秒固定镜头、一镜到底的中文动效提示词 |
 
-### 角色设定（提示词）
+### 角色设定
 
 | 技能 | 说明 |
 | --- | --- |
@@ -66,4 +66,5 @@ npx skills add xiongxianzhu/xskills --skill <技能名> -g -y
 | [`guofeng-character-3d-sheet`](./guofeng-character-3d-sheet/SKILL.md) | 超写实 3D 国漫 CG 角色四视图设定板提示词 |
 | [`character-turnaround-sheet`](./character-turnaround-sheet/SKILL.md) | 通用人类与类人角色三视图提示词，支持文字、角色卡与参考图特征锁定 |
 | [`chibi-character-redraw`](./chibi-character-redraw/SKILL.md) | 任意参考角色 → Q 版轻写实（3 头身、白底、收藏级手办）重绘提示词，严格锁定原角色识别度 |
+| [`fantasy-goddess-board`](./fantasy-goddess-board/SKILL.md) | 东方幻想女神竖版角色板，先给可复制提示词，确认后生成单张或同气质系列，含环境全身像、面部特写与器物细节 |
 | [`character-design-board`](./character-design-board/SKILL.md) | 横版角色设定板（黑金版式 + 主肖像 + 三视图 + 多细节栏目，16:9 收藏级设定稿） |

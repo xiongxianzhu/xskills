@@ -7,7 +7,7 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Spec-6366F1?style=for-the-badge&logo=openai&logoColor=white)](https://agentskills.io)
 [![Skills CLI](https://img.shields.io/badge/CLI-npx%20skills-0EA5E9?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/skills)
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-31-F59E0B?style=for-the-badge)](./skills/)
+[![Skills](https://img.shields.io/badge/Skills-35-F59E0B?style=for-the-badge)](./skills/)
 [![llms.txt](https://img.shields.io/badge/llms.txt-Navigation-64748B?style=for-the-badge)](./llms.txt)
 [![Validate Skills](https://img.shields.io/github/actions/workflow/status/xiongxianzhu/xskills/validate-skills.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Validate%20Skills)](https://github.com/xiongxianzhu/xskills/actions/workflows/validate-skills.yml)
 [![Stars](https://img.shields.io/github/stars/xiongxianzhu/xskills?style=for-the-badge&logo=github&label=Stars&color=181717)](https://github.com/xiongxianzhu/xskills/stargazers)
@@ -33,15 +33,18 @@ npx skills list -g
 
 ## 本仓库技能
 
-以下是 11 个通用技能。AI 漫剧和 AI 音乐技能见下方分类索引。
+以下是 14 个通用技能。AI 漫剧和 AI 音乐技能见下方分类索引。
 
 | 技能 | 说明 | 文档 |
 | --- | --- | --- |
 | [`api-docs`](./skills/api-docs/SKILL.md) | 按规范编写 API 文档 | [规范](./skills/api-docs/references/specification.md) |
 | [`prd-creator`](./skills/prd-creator/SKILL.md) | 编写 PRD / 需求文档 | [模板](./skills/prd-creator/references/template.md) |
+| [`liquid-glass-ui`](./skills/liquid-glass-ui/SKILL.md) | 设计、实现、重构与审查跨平台液态玻璃 UI/UX | [间距规范](./skills/liquid-glass-ui/references/spacing.md) · [Web](./skills/liquid-glass-ui/references/web.md) · [桌面](./skills/liquid-glass-ui/references/desktop.md) · [移动](./skills/liquid-glass-ui/references/mobile.md) |
 | [`visual-style-dna`](./skills/visual-style-dna/SKILL.md) | 从参考图提取七层视觉风格 DNA，复用于新主题的提示词 | [风格 JSON 示例](./skills/visual-style-dna/references/style.json) |
 | [`agnes-image`](./skills/agnes-image/SKILL.md) | Agnes Image 文生图 / 图生图 | [API](./skills/agnes-image/references/api.md) |
 | [`agnes-video`](./skills/agnes-video/SKILL.md) | Agnes Video 文生 / 图生 / 关键帧 | [API](./skills/agnes-video/references/api.md) |
+| [`jelly-cut-reveal`](./skills/jelly-cut-reveal/SKILL.md) | 单图生成 4K 果冻切分显像视频，内置同步切菜声，支持关键帧预览 | [运行说明](./skills/jelly-cut-reveal/references/runtime.md) |
+| [`wechat-red-packet-cover`](./skills/wechat-red-packet-cover/SKILL.md) | 创作静态、动态或双版微信红包封面，每版含封面挂件和气泡挂件 | [制作规范](./skills/wechat-red-packet-cover/references/specifications.md) · [文件检查](./skills/wechat-red-packet-cover/references/preflight.md) |
 | [`dingtalk-log`](./skills/dingtalk-log/SKILL.md) | 口语任务润色为钉钉工作日志 | [说明](./skills/dingtalk-log/references/usage.md) |
 | [`obsidian-memory`](./skills/obsidian-memory/SKILL.md) | 检索与维护 Obsidian 跨项目长期记忆 | [目录与模板](./skills/obsidian-memory/references/vault.md)、[整理流程](./skills/obsidian-memory/references/review.md) |
 | [`cocos-mini-game`](./skills/cocos-mini-game/SKILL.md) | 按请求策划、开发或修改 Cocos Creator 2D 小游戏，支持微信与抖音，完整流程按需启用 | [PRD 模板](./skills/cocos-mini-game/references/prd-template.md) |
@@ -59,7 +62,7 @@ npx skills list -g
 
 | 分类 | 数量 | 说明 |
 | --- | --- | --- |
-| [`ai-drama`](./skills/ai-drama/README.md) | 18 | AI 漫剧全链路：选题立项 → 文案 → 分镜 → 视频提示词 → 角色设定与封面 → 成片发布 |
+| [`ai-drama`](./skills/ai-drama/README.md) | 19 | AI 漫剧全链路：选题立项 → 文案 → 分镜 → 视频提示词 → 角色设定与封面 → 成片发布 |
 | [`ai-music`](./skills/ai-music/README.md) | 2 | AI 音乐：Suno 作词与配器、MV 分镜与视频提示词 |
 
 其中 [`seedance-storyboard`](./skills/ai-drama/seedance-storyboard/SKILL.md) 面向 Seedance 2.0 及后续版本，提供导演分镜、素材绑定、时间预算、动作与跨镜连续性、独立分段提示词和局部编辑方案；按实际版本与入口适配生成限制。
@@ -96,6 +99,60 @@ npx skills list -g
 常用选项：`-g` 全局 · `-y` 跳过确认 · `-a` 指定智能体 · `--skill` 指定技能 · `--copy` 复制而非符号链接。
 
 其他命令：`list` / `find` / `update` / `remove` / `init`。完整说明见 [npm: skills](https://www.npmjs.com/package/skills)、[skills.sh](https://skills.sh)、[Agent Skills 规范](https://agentskills.io)。
+
+### 按技能全局安装
+
+每行安装一个技能，复制需要的命令运行即可。
+
+#### 通用技能
+
+```bash
+npx skills add xiongxianzhu/xskills --skill api-docs -g -y
+npx skills add xiongxianzhu/xskills --skill prd-creator -g -y
+npx skills add xiongxianzhu/xskills --skill liquid-glass-ui -g -y
+npx skills add xiongxianzhu/xskills --skill visual-style-dna -g -y
+npx skills add xiongxianzhu/xskills --skill agnes-image -g -y
+npx skills add xiongxianzhu/xskills --skill agnes-video -g -y
+npx skills add xiongxianzhu/xskills --skill jelly-cut-reveal -g -y
+npx skills add xiongxianzhu/xskills --skill wechat-red-packet-cover -g -y
+npx skills add xiongxianzhu/xskills --skill dingtalk-log -g -y
+npx skills add xiongxianzhu/xskills --skill obsidian-memory -g -y
+npx skills add xiongxianzhu/xskills --skill cocos-mini-game -g -y
+npx skills add xiongxianzhu/xskills --skill write-wechat-articles -g -y
+npx skills add xiongxianzhu/xskills --skill docs-writer -g -y
+npx skills add xiongxianzhu/xskills --skill write-articles -g -y
+```
+
+#### AI 漫剧
+
+```bash
+npx skills add xiongxianzhu/xskills --skill ai-drama-production -g -y
+npx skills add xiongxianzhu/xskills --skill ai-novel-writer -g -y
+npx skills add xiongxianzhu/xskills --skill novel-to-script -g -y
+npx skills add xiongxianzhu/xskills --skill manju-short-video-polish -g -y
+npx skills add xiongxianzhu/xskills --skill industrial-storyboard -g -y
+npx skills add xiongxianzhu/xskills --skill director-storyboard-sheet -g -y
+npx skills add xiongxianzhu/xskills --skill seedance-storyboard -g -y
+npx skills add xiongxianzhu/xskills --skill jimeng-split-prompts -g -y
+npx skills add xiongxianzhu/xskills --skill cover-motion-prompt -g -y
+npx skills add xiongxianzhu/xskills --skill guofeng-beauty-portrait -g -y
+npx skills add xiongxianzhu/xskills --skill guofeng-beauty-halfbody -g -y
+npx skills add xiongxianzhu/xskills --skill guofeng-beauty-cover -g -y
+npx skills add xiongxianzhu/xskills --skill guofeng-beauty-turnaround -g -y
+npx skills add xiongxianzhu/xskills --skill guofeng-handsome-male-turnaround -g -y
+npx skills add xiongxianzhu/xskills --skill guofeng-character-3d-sheet -g -y
+npx skills add xiongxianzhu/xskills --skill character-turnaround-sheet -g -y
+npx skills add xiongxianzhu/xskills --skill chibi-character-redraw -g -y
+npx skills add xiongxianzhu/xskills --skill fantasy-goddess-board -g -y
+npx skills add xiongxianzhu/xskills --skill character-design-board -g -y
+```
+
+#### AI 音乐
+
+```bash
+npx skills add xiongxianzhu/xskills --skill suno-lyric-creator -g -y
+npx skills add xiongxianzhu/xskills --skill music-mv-storyboard -g -y
+```
 
 ## 卸载
 
@@ -145,9 +202,16 @@ npx skills list -g
 | [hatch-pet](https://github.com/openai/skills/blob/main/skills/.curated/hatch-pet/SKILL.md) | 创建、修复、校验并打包 Codex 动画宠物与精灵图 |
 | [jianying-editor](https://github.com/luoluoluo22/jianying-editor-skill) | 剪映 AI 自动化剪辑（录屏、字幕、Web 动效、导出） |
 | [impeccable](https://skills.sh/pbakaus/impeccable/impeccable) | 生产级前端界面，避免通用 AI slop 美学 |
+| [unslop](https://github.com/heydamir/unslop) | 审查现有界面，识别 AI 生成的套路化设计，按产品风格调整配色、间距和文案 |
 | [diagram-design](https://skills.sh/cathrynlavery/diagram-design/diagram-design) | 单文件 HTML/SVG 图表生成：27 种图型，品牌风格引导，语义模式驱动 |
 | [archify](https://github.com/tt-a1i/archify) | 生成可交互的架构、流程、时序与数据流图，输出可独立打开的 HTML |
 | [humanizer](https://github.com/blader/humanizer) | 去除 AI 腔：按维基「AI 写作迹象」35 种模式把文本改写为自然人写作风格，不改变原意与事实 |
+| [in-your-own-words](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md) | 用自己的话复述用户目标和要解决的问题，核对双方理解是否一致 |
+| [reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md) | 结合项目资料和相邻领域的专业术语，辨析问题并重写需求描述 |
+| [sharpen](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md) | 保持任务范围不变，补充一手资料、专业方法和验证标准，重写提示词 |
+| [correct](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md) | 找出智能体反复犯的错误，用架构、类型、静态检查或测试防止重犯 |
+| [figure-it-out](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md) | 为陌生的复杂任务设计分阶段流程，逐步验证假设并记录决策 |
+| [show-me-your-work](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md) | 用 TSV 记录关键决策、理由、证据和结果，方便复核长时间或无人值守的任务 |
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -g -y
@@ -179,9 +243,16 @@ npx skills add obra/superpowers --skill brainstorming -g -y
 npx skills add openai/skills --skill hatch-pet -g -y
 npx skills add luoluoluo22/jianying-editor-skill --skill jianying-editor -g -y
 npx skills add pbakaus/impeccable@impeccable -g -y
+npx skills add heydamir/unslop --skill unslop -g -y
 npx skills add cathrynlavery/diagram-design --skill diagram-design -g -y
 npx skills add tt-a1i/archify --skill archify -g -y
 npx skills add blader/humanizer --skill humanizer -g -y
+npx skills add cursor/plugins --skill in-your-own-words -g -y
+npx skills add cursor/plugins --skill reframe -g -y
+npx skills add cursor/plugins --skill sharpen -g -y
+npx skills add cursor/plugins --skill correct -g -y
+npx skills add cursor/plugins --skill figure-it-out -g -y
+npx skills add cursor/plugins --skill show-me-your-work -g -y
 ```
 
 `ui-ux-pro-max` 使用官方 CLI 全局安装到 `~/.agents/skills/`，可跨项目使用。搜索脚本需要 Python 3：
