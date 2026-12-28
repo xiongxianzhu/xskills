@@ -4,7 +4,9 @@
 
 沿用现有组件和样式系统。导航用链接，执行操作用按钮，互斥选择用与行为匹配的控件。可点击内容保留在 DOM 中，独立绘制玻璃装饰。装饰层不接收指针、不进入读屏顺序，不把焦点轮廓裁进圆角。
 
-下面是一个可单独验证的**透明近似**。底图取自页面，短弧高光由局部边框绘制。默认实色，只有验证背景可读后才加 `data-surface="clear"`。示例假设浅色背景，深色或不可预测背景需重新选配前景与表面。收藏状态只演示本地切换，接入项目时改用已有状态与命令。
+下面是一个可单独验证的**透明近似**。底图取自页面，默认实色，只有验证背景可读后才加 `data-surface="clear"`。示例假设浅色背景，深色或不可预测背景需重新选配前景与表面。收藏状态只演示本地切换，接入项目时改用已有状态与命令。
+
+**先沿轮廓画高光，再裁出受光段。** 无边框的玻璃层与伪元素共用尺寸、圆角和变换。左上角的反光用无模糊内阴影绘制，`clip-path` 只决定显示哪一段。调整光位时移动裁切范围，保持 `inset: 0`。不要用独立的扁椭圆模拟弧线。若宿主已有边框，绝对定位的起点在边框内侧，可把底色与高光交给同一个无边框装饰层绘制。
 
 ```html
 <button class="glass-save" type="button" data-surface="clear" aria-pressed="false">
@@ -23,29 +25,28 @@
     font: inherit;
     color: #10283a;
     background: #f2f7fa;
-    border: 1px solid #39566a;
-    border-radius: 2rem;
+    border: 0;
+    border-radius: 9999px;
     box-shadow: 0 3px 7px rgb(11 35 47 / 16%);
   }
   .glass-save[data-surface="clear"] { background: rgb(235 247 255 / 14%); }
-  .glass-save::before {
+  .glass-save[data-surface="clear"]::before {
     content: "";
     position: absolute;
-    inset: 2px auto auto 12%;
-    inline-size: 38%;
-    block-size: 6px;
-    border-block-start: 2px solid rgb(255 255 255 / 85%);
-    border-radius: 50%;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 1px 1px 0 rgb(255 255 255 / 65%);
+    clip-path: inset(0 62% 54% 0);
     pointer-events: none;
   }
   .glass-save:active { box-shadow: inset 0 1px 3px rgb(11 35 47 / 25%); }
   .glass-save:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
     .glass-save[data-surface] { background: #f2f7fa; box-shadow: none; }
-    .glass-save::before { display: none; }
+    .glass-save[data-surface]::before { display: none; }
   }
   @media (forced-colors: active) {
-    .glass-save[data-surface] { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+    .glass-save[data-surface] { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
     .glass-save:focus-visible { outline-color: Highlight; }
   }
 </style>
