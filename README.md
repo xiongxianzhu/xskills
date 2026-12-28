@@ -39,7 +39,7 @@ npx skills list -g
 | --- | --- | --- |
 | [`api-docs`](./skills/api-docs/SKILL.md) | 按规范编写 API 文档 | [规范](./skills/api-docs/references/specification.md) |
 | [`prd-creator`](./skills/prd-creator/SKILL.md) | 编写 PRD / 需求文档 | [模板](./skills/prd-creator/references/template.md) |
-| [`liquid-glass-ui`](./skills/liquid-glass-ui/SKILL.md) | 设计、实现、重构与审查跨平台液态玻璃 UI/UX | [间距规范](./skills/liquid-glass-ui/references/spacing.md) · [Web](./skills/liquid-glass-ui/references/web.md) · [桌面](./skills/liquid-glass-ui/references/desktop.md) · [移动](./skills/liquid-glass-ui/references/mobile.md) |
+| [`liquid-glass-ui`](./skills/liquid-glass-ui/SKILL.md) | 设计、实现、重构与审查跨平台液态玻璃 UI/UX | [底栏综合示例](./skills/liquid-glass-ui/assets/follow-light-demo.html) · [间距规范](./skills/liquid-glass-ui/references/spacing.md) · [Web](./skills/liquid-glass-ui/references/web.md) · [桌面](./skills/liquid-glass-ui/references/desktop.md) · [移动](./skills/liquid-glass-ui/references/mobile.md) |
 | [`visual-style-dna`](./skills/visual-style-dna/SKILL.md) | 从参考图提取七层视觉风格 DNA，复用于新主题的提示词 | [风格 JSON 示例](./skills/visual-style-dna/references/style.json) |
 | [`agnes-image`](./skills/agnes-image/SKILL.md) | Agnes Image 文生图 / 图生图 | [API](./skills/agnes-image/references/api.md) |
 | [`agnes-video`](./skills/agnes-video/SKILL.md) | Agnes Video 文生 / 图生 / 关键帧 | [API](./skills/agnes-video/references/api.md) |

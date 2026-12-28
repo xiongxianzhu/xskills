@@ -60,13 +60,23 @@
 </script>
 ```
 
+## 用 Pointer Events 实现跟随光效
+
+参考[交互时序](interaction.md#跟随光效)和[单文件示例](../assets/follow-light-demo.html)。用同一个容器接收事件，光层设为 `pointer-events: none`、`aria-hidden="true"`，只裁切光层。
+
+- 按事件的 `pointerType` 区分输入。鼠标在 `pointerenter` 后跟踪，触摸和笔在 `pointerdown` 后跟踪。保存发起者的 `pointerId`，忽略其他触点。不要用全局悬停能力判断触摸设备是否能发光。
+- 每次 `pointermove` 只保存最新的 `clientX/Y`。用一个 `requestAnimationFrame` 读取容器的 `getBoundingClientRect()` 并减去左上角坐标。缩放时换算回布局尺寸，旋转时用逆变换。子项切换会改变事件目标，避免用 `offsetX/Y`。
+- 横向底栏需要让页面上下滚动时，可用 `touch-action: pan-y pinch-zoom`。保留原有手势和原生 `click`，不要为光效调用 `preventDefault()`、抢占指针捕获或手动派发点击。触摸可能隐式捕获指针，移动时也检查是否越界。
+- 处理 `pointerup`、`pointerleave`、`pointercancel`、`lostpointercapture`、窗口失焦及页面隐藏。卸载时移除监听并取消待绘制帧。启用 `prefers-reduced-motion` 时停止跟随和弹性变形，保留即时按压与焦点反馈。
+
 ## 需要真实边缘折射时
+
+[五项底栏示例](../assets/follow-light-demo.html)用 Canvas 2D 绘制水波，尺寸变化时重新计算胶囊边缘的单位偏移。切换时将水滴和液桥的高度差分叠加到这组偏移上，按当前强度对原始水面做一次双线性采样。装饰画布只绘制选中底色与反光，光晕、文字和按钮独立于取样。暂停水波后仍可切换栏目。开启减少动态效果时直接显示目标选中态，降低透明度时切换实色背板。
 
 处理多个控件之间的液桥时，使用[共享 SVG 滤镜](fusion.md)。[单文件示例](../assets/fusion-demo.html)演示两种形状、水滴平移、可调阻尼与一张连续位移图。语义状态使用 `aria-selected`，视觉权重用同一帧的水滴位置更新 CSS 变量，选中标记始终保留在原节点上。移植时换成项目的背景纹理与实际控件尺寸，多个实例应使用互不冲突的滤镜 ID。
 
 - 页面已经有可采样的场景纹理、同源图片或自行绘制的画布时，采用[边缘重采样](glass-material.md)。装饰画布只占控件的可见区域，跟随容器尺寸、图片裁切位置、滚动和像素比更新。不要把整页 DOM 当作可直接读取的位图。
 - 读取跨域图片像素前核实[资源访问条件](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/CORS_enabled_image)。来源不允许读取、图像未加载或绘图上下文丢失时，回到基础控件。不得靠关闭浏览器限制实现效果。
-- 指针跟随只在可悬停且允许动效时开启。用一次 `requestAnimationFrame` 合并更新，离开、切后台或卸载时取消待处理帧与监听。用 `prefers-reduced-motion` 停用跟随和弹性变形。
 - [减少透明度查询](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency)支持范围有限。不能依靠它挽救默认低对比度。项目有实色偏好时同步关掉采样与反光。[强制颜色模式](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors)下保留系统配色与可见边框。
 
 ## 布局检查
