@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>液态玻璃 · 水滴平移、融合、实时折射与跟随光效</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center;
+    font: 16px/1.5 system-ui, sans-serif; color: #f4f9ff; background: #080f19 }
+  main { width: min(600px, 100% - 24px); padding: 24px 0 }
+  header, .controls, label { display: flex; align-items: center; gap: 12px }
+  header { justify-content: space-between; margin: 0 0 14px }
+  #slow { margin-left: auto; padding-inline: 12px }
+  #slow[aria-pressed="true"] { background: #99dcff; color: #10283a }
+  @media (max-width: 370px) { header { gap: 6px } header h1 { font-size: 21px } }
+  h1 { margin: 0; font-size: 24px }
+  p { margin: 14px 4px 0; min-height: 3em; font-size: 14px; color: #b6c8da }
+  .scene { position: relative; background: #183956; padding: 28px clamp(10px, 4vw, 28px) 28px;
+    border-radius: 28px; overflow: hidden }
+  .sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+  #sea { position: absolute; left: 0; bottom: 0; width: 100%; height: 46%; pointer-events: none }
+  .caption { position: relative; margin: 0 0 152px 12px; font-size: 13px; letter-spacing: .16em }
+  .caption strong { display: block; font: 600 32px/1.5 "Songti SC", serif }
+  .bar { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px;
+    border-radius: 99px; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none }
+  /* 底栏和水滴共享水面采样，装饰画布只绘制颜色和局部反光。 */
+  .surface, .light, .light::after { position: absolute; inset: 0; border-radius: inherit; pointer-events: none }
+  .surface { overflow: hidden; background: rgb(4 17 33 / 68%);
+    box-shadow: inset 0 1px 0 #d9f5ff8a, inset 0 -1px 0 #93eaff48, 0 8px 22px #0312214d }
+  #fluid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+  .bar:not(.ready) #fluid { display: none }
+  .light { opacity: 0; transition: opacity 150ms ease-out }
+  .light.on { opacity: .8; transition-duration: 60ms }
+  .light.down { opacity: 1 }
+  /* 只柔化单色光源。光心不插值，触点反向时不拖尾。 */
+  .light::before { content: ""; position: absolute; left: var(--x); top: var(--y);
+    width: 56px; height: 56px; border-radius: 50%; background: rgb(245 251 255 / 30%);
+    filter: blur(15px); transform: translate(-50%, -50%) scale(.9); transition: transform 120ms ease-out }
+  .light.down::before { transform: translate(-50%, -50%) }
+  .light::after { content: ""; box-shadow: inset 0 0 0 1.5px #e6faff9c;
+    clip-path: circle(45px at var(--x) var(--y)) }
+  button { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px;
+    padding: 6px 0; min-height: 58px; border: 0; border-radius: inherit; cursor: pointer;
+    background: transparent; color: white; font: 550 13px/1.4 system-ui, sans-serif; -webkit-tap-highlight-color: transparent }
+  button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round }
+  .bar:not(.ready) button[aria-pressed="true"] { background: #175d95c9 }
+  .bar button { --weight: 0; color: rgb(calc(246 + 9 * var(--weight)) calc(251 + 4 * var(--weight)) 255) }
+  .bar button svg { fill: rgb(183 245 255 / calc(.36 * var(--weight))) }
+  button:active svg { fill: #b7e6ff55 }
+  .bar button[aria-pressed="true"]:focus-visible { text-decoration: underline }
+  .controls { margin: 14px 0 0; gap: clamp(12px, 4vw, 30px); font-size: 14px }
+  header button, .controls button { display: flex; min-height: 44px; gap: 9px; align-items: center;
+    padding: 0 14px; border-radius: 24px; background: #18283b; font-size: 14px }
+  header button svg { width: 16px; height: 16px; fill: currentColor; stroke: none }
+  #waves[aria-pressed="true"] .play, #waves[aria-pressed="false"] .pause { display: none }
+  #refraction::before { content: ""; width: 32px; height: 18px; border-radius: 15px; background: #62758b }
+  #refraction::after { content: ""; position: absolute; left: 17px; width: 12px; height: 12px;
+    background: white; border-radius: 50% }
+  #refraction[aria-pressed="true"]::before { background: #1373b7 }
+  #refraction[aria-pressed="true"]::after { transform: translateX(14px) }
+  label { flex: 1; min-width: 0; white-space: nowrap; gap: 8px }
+  input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: #8ddcff; cursor: pointer }
+  output { min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; color: #a9defb }
+  button:disabled, input:disabled { opacity: .6; cursor: default }
+  @media (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    .light { display: none }
+    button:active { background: #20577e; text-decoration: underline }
+  }
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    .surface { background: #11253b; box-shadow: none }
+    .bar button[aria-pressed="true"] { background: #235d8d; text-decoration: underline }
+  }
+  main button:focus-visible, .bar button:focus-visible, .bar:not(.ready) button[aria-pressed="true"]:focus-visible {
+    background: #def4ff; color: #10283a; outline: none }
+  @media (forced-colors: active) {
+    .sky, #sea { visibility: hidden }
+    main button:focus-visible, .bar button:focus-visible, .bar:not(.ready) button[aria-pressed="true"]:focus-visible {
+      outline: 2px solid Highlight; outline-offset: 1px }
+  }
+</style>
+<main>
+  <header>
+    <h1>液态玻璃</h1>
+    <button id="slow" aria-pressed="false" aria-label="慢放切换动效">慢放</button>
+    <button id="waves" aria-pressed="true" aria-label="水波动画">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/><path class="play" d="M3 1l11 7-11 7z"/></svg>
+      <span>暂停水波</span>
+    </button>
+  </header>
+  <section class="scene" aria-label="底栏交互示例">
+    <svg class="sky" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="404" cy="86" r="32" fill="#ffefd1"/>
+      <path d="M184 45h2m85 23h2m-51 35h2m99-78h2m36 88h2m125-57h2m34 70h2M57 142h2m97-52h2" stroke="#fff" stroke-width="2"/>
+      <path fill="#305980" d="M0 127 64 145 137 118 188 142 279 112 353 136 422 124 480 96 600 139V200H0Z"/>
+      <path fill="#103049" d="M0 136 109 156 188 150 231 163 321 178 383 168 447 147 512 156 600 122V203H0Z"/>
+      <path fill="#22506a" d="M0 184H600V340H0Z"/>
+    </svg>
+    <canvas id="sea" aria-hidden="true"></canvas>
+    <div class="caption">海岸手记<strong id="section">探索</strong></div>
+    <div class="bar" role="group" aria-label="切换栏目">
+      <div class="surface" aria-hidden="true"><div class="light"></div><canvas id="fluid"></canvas></div>
+      <button aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></svg>探索</button>
+      <button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 5 6-2 7 2 6-2v16l-6 2-7-2-6 2Zm6-2v16m7-14v16"/></svg>路线</button>
+      <button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q4-2 9 1 5-3 9-1v15q-5-2-9 0-4-2-9 0ZM12 6v14"/></svg>手记</button>
+      <button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>收藏</button>
+      <button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M4 21a8 6 0 0 1 16 0Z"/></svg>我的</button>
+    </div>
+  </section>
+  <div class="controls">
+    <button id="refraction" aria-pressed="true">背景折射</button>
+    <label>强度<input id="strength" type="range" min="1" max="16" value="10" step="1">
+      <output for="strength" id="amount">10 px</output>
+    </label>
+  </div>
+  <p id="hint">滑过底栏看光晕，点按相邻栏目看水滴融合。开启慢放可观察液桥断开。</p>
+</main>
+<script>
+  const bar = document.querySelector('.bar');
+  const light = bar.querySelector('.light');
+  const buttons = bar.querySelectorAll('button');
+  const quiet = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (forced-colors: active)');
+  const solid = matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)');
+  const sea = document.getElementById('sea');
+  const ctx = sea.getContext('2d', { willReadFrequently: true, alpha: false });
+  const waves = document.getElementById('waves');
+  const refraction = document.getElementById('refraction');
+  const strength = document.getElementById('strength');
+  const slow = document.getElementById('slow');
+  const fluid = document.getElementById('fluid');
+  const ink = fluid.getContext('2d', { willReadFrequently: true });
+  let width, height, lens, time = 0, lastTime, animation = 0;
+  let moving = true, enabled = true, visible = true;
+
+  // 先画完整的当前帧。波峰和月光同时出现在底栏内外，便于对照。
+  function water(t) {
+    ctx.fillStyle = '#326785';
+    ctx.fillRect(0, 0, width, height);
+    ctx.lineCap = 'round';
+    const moon = width / 2 + 104;
+    for (let j = 0; j < 10; j++) {
+      const y = 1 + j * j * .39;
+      const x = moon + Math.sin(t * 1.3 + j * 4) * (8 + j * 2);
+      const span = 13 + 10 * Math.sin(t * .9 + j * 7) + j;
+      ctx.fillStyle = j < 5 ? '#ffedc6cf' : '#b6f3ffac';
+      ctx.fillRect(x - span, y, span * 2, 1 + j * .14);
+    }
+    const blues = ['#275876', '#15476b', '#12385b', '#1e5074', '#0d3754', '#215477'];
+    for (let i = 0; i < blues.length; i++) {
+      const depth = 10 + i * 11 + i * i * 3.8;
+      const amp = 4 + i * 4;
+      const wave = new Path2D();
+      for (let x = -4; x < width + 5; x += 2) {
+        const y = depth + amp * Math.sin(x * .024 - t * .61 + i * .88)
+          + amp * .58 * Math.sin(x * .041 + t * .44 - i * .86);
+        wave.lineTo(x, y);
+      }
+      wave.lineTo(width + 4, height + 50);
+      wave.lineTo(-4, height + 50);
+      wave.closePath();
+      ctx.fillStyle = blues[i];
+      ctx.fill(wave);
+      ctx.lineWidth = 1.2 + i * .24;
+      ctx.strokeStyle = i % 2 ? '#81cedf' : '#51a6c3';
+      ctx.stroke(wave);
+      ctx.save();
+      ctx.translate(0, 5 + i);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#8edfff65';
+      ctx.stroke(wave);
+      ctx.restore();
+    }
+  }
+
+  // 位置和速度以栏目间距为单位。切换目标、缩放窗口都不重置运动。
+  const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
+  function smooth(x) {
+    x = clamp(x, 0, 1);
+    return x * x * (3 - 2 * x);
+  }
+  let target = 0, pos = 0, tail = 0, speed = 0, pair = -1;
+  let reach = 0, growth = 0, closing = true, traveling = false;
+  let weights = Array.from(buttons, (_, i) => Number(i === 0));
+  let previous = weights, start = 0;
+  const visualPosition = () => .75 * pos + .25 * tail;
+  function styleSelection() {
+    const distance = target - start;
+    const mix = !traveling || Math.abs(distance) < .001 ? 1 : smooth((visualPosition() - start) / distance);
+    weights = previous.map((value, i) => value + (Number(i === target) - value) * mix);
+    buttons.forEach((button, i) => button.style.setProperty('--weight', weights[i]));
+  }
+  function settle() {
+    pos = tail = target;
+    speed = reach = growth = 0;
+    pair = -1;
+    closing = true;
+    traveling = false;
+  }
+  function select(index) {
+    if (index === target) return;
+    const old = target;
+    previous = weights;
+    start = visualPosition();
+    target = index;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    document.getElementById('section').textContent = buttons[index].textContent;
+    if (quiet.matches || !ink || !ctx) {
+      settle();
+    } else {
+      // 同一对折返时保留液桥。跨项只移动水滴，不串联途中的按钮。
+      if (pair >= 0 && Math.min(index, old) === pair && Math.abs(index - old) === 1) {
+        closing = false;
+      } else if (Math.abs(index - old) === 1 && Math.abs(pos - old) < .12 && reach < .12) {
+        pair = Math.min(index, old);
+        closing = false;
+      } else {
+        closing = true;
+      }
+      if (!closing) growth = Math.max(growth, -8 * Math.max(0, reach - .75));
+      traveling = true;
+    }
+    refresh();
+  }
+  function advance(dt) {
+    if (slow.getAttribute('aria-pressed') === 'true') dt *= .36;
+    while (dt > 0) {
+      const h = Math.min(1 / 240, dt);
+      growth += (23 ** 2 * (Number(!closing) - reach) - 36 * growth) * h;
+      reach = clamp(reach + growth * h, 0, 1);
+      if (reach === 0 || reach === 1) growth = 0;
+      const open = closing ? 1 : smooth((reach - .37) / .55);
+      const damping = Math.abs(target - pos) > 1 ? 23 : 16;
+      speed += ((target - pos) * 11 ** 2 * open - damping * speed) * h;
+      pos = clamp(pos + speed * h, -.045, buttons.length - .955);
+      tail += (pos - tail) * (1 - Math.exp(-h / .078));
+      // 拖尾末端还在间隙里时保持连通，避免收颈后又露出一帧尾尖。
+      if (Math.abs(target - pos) < .06 && Math.abs(target - tail) < .10) closing = true;
+      dt -= h;
+    }
+    if (closing && reach === 0) pair = -1;
+    if (closing && reach < .003 && Math.abs(pos - target) < .001 &&
+        Math.abs(tail - target) < .002 && Math.abs(speed) < .02) settle();
+  }
+
+  // 水滴是一条闭合曲线，拖尾只影响形变，不参与液桥的连通判定。
+  function droplet(cx, cy, half, radius, pitch) {
+    const lag = clamp((pos - tail) * pitch, -.8 * half, .8 * half);
+    const l = Math.max(0, lag), r = Math.max(0, -lag);
+    const a = cx - half - l * 1.25 - r * .35, b = cx + half + r * 1.25 + l * .35;
+    const h = radius * (2 * half / (b - a)) ** .76;
+    const flat = Math.max(0, half - radius) * (1 - Math.abs(lag) / half);
+    const left = cx - flat, right = cx + flat;
+    const dx = .5523 * (left - a), ex = .5523 * (b - right);
+    const dy = .5523 * h * (1 - 1.14 * l / half), ey = .5523 * h * (1 - 1.14 * r / half);
+    ink.beginPath();
+    ink.moveTo(a, cy);
+    ink.bezierCurveTo(a, cy - dy, left - dx, cy - h, left, cy - h);
+    ink.lineTo(right, cy - h);
+    ink.bezierCurveTo(right + ex, cy - h, b, cy - ey, b, cy);
+    ink.bezierCurveTo(b, cy + ey, right + ex, cy + h, right, cy + h);
+    ink.lineTo(left, cy + h);
+    ink.bezierCurveTo(left - dx, cy + h, a, cy + dy, a, cy);
+    ink.closePath();
+    ink.fill();
+  }
+
+  function paintLiquid() {
+    styleSelection();
+    const ready = !!ink && !!ctx && !quiet.matches;
+    bar.classList.toggle('ready', ready);
+    if (!ready) return;
+    const {w, h, sx, sy, pitch, first, field, blur, relief} = lens;
+    const gap = clamp(pitch * .18, 10, 18);
+    const half = (pitch - gap) / 2, radius = 26, cy = h / sy / 2;
+    const center = i => first + pitch * i;
+    ink.setTransform(sx, 0, 0, sy, 0, 0);
+    ink.fillStyle = 'black';
+    ink.fillRect(0, 0, w / sx, h / sy);
+    ink.save();
+    ink.globalCompositeOperation = 'lighter';
+    // R 保存原始双轮廓，G 保存对同一遮罩做高斯模糊的结果，B 保存移动水滴。
+    if (pair >= 0 && reach > 0) {
+      const pairMask = new Path2D();
+      for (const i of [pair, pair + 1]) {
+        pairMask.roundRect(center(i) - half, cy - radius, half * 2, radius * 2, Math.min(radius, half));
+      }
+      ink.fillStyle = 'red';
+      ink.fill(pairMask);
+      // 将实体移出画布，只留下原位的模糊投影，背景和图标不参与卷积。
+      ink.save();
+      ink.translate(-2 * w / sx, 0);
+      ink.shadowOffsetX = 2 * w;
+      ink.shadowBlur = 2 * gap * .89 * reach * sx;
+      ink.shadowColor = 'lime';
+      ink.fill(pairMask);
+      ink.restore();
+    }
+    ink.fillStyle = 'blue';
+    droplet(center(pos), cy, half - 1, radius - 1, pitch);
+    ink.restore();
+
+    const pixels = ink.getImageData(0, 0, w, h), rgba = pixels.data;
+    const blend = smooth(reach);
+    const clip = pair >= 0 && (target === pair || target === pair + 1) ? smooth(reach / .4) : blend;
+    for (let i = 0; i < field.length; i++) {
+      const k = i * 4;
+      const base = rgba[k] / 255;
+      const mask = base + (1 - base) * clamp(24 * rgba[k + 1] / 255 - 7.18, 0, 1);
+      const mass = rgba[k + 2] / 255 * (1 - clip + clip * mask);
+      field[i] = mass + .48 * blend * (mask - mass);
+      rgba[k] = 0;
+      rgba[k + 1] = Math.round(89 + 7 * mass);
+      rgba[k + 2] = Math.round(147 + 25 * mass);
+      rgba[k + 3] = Math.round(202 * field[i]);
+    }
+
+    // 高度场先做两轴平滑。差分既驱动水滴与桥颈的反光，也与底栏法线合并。
+    const radiusPx = Math.max(2, Math.round(2.4 * sx)), span = 2 * radiusPx + 1;
+    for (let y = 0; y < h; y++) {
+      let sum = 0;
+      for (let x = -radiusPx; x < w; x++) {
+        const i = y * w + x;
+        if (x + radiusPx < w) sum += field[i + radiusPx];
+        if (x > radiusPx) sum -= field[i - radiusPx - 1];
+        if (x >= 0) blur[i] = sum / span;
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      let sum = 0;
+      for (let y = -radiusPx; y < h; y++) {
+        const i = y * w + x;
+        if (y + radiusPx < h) sum += blur[i + radiusPx * w];
+        if (y > radiusPx) sum -= blur[i - (radiusPx + 1) * w];
+        if (y >= 0) relief[i] = sum / span;
+      }
+    }
+    for (let y = 1; y < h - 1; y++) {
+      // 上沿承接环境光，靠近下半部的文字时收弱。
+      const lightLevel = smooth((.58 - y / h) * 3);
+      for (let x = 1; x < w - 1; x++) {
+        const i = y * w + x, k = i * 4;
+        const gx = (relief[i + 1] - relief[i - 1]) * sx;
+        const gy = (relief[i + w] - relief[i - w]) * sy;
+        const shine = clamp((gx * .7 + gy) * 2.4, 0, 1) * field[i] * lightLevel;
+        rgba[k] = shine * 190;
+        rgba[k + 1] += shine * 142;
+        rgba[k + 2] += shine * 94;
+      }
+    }
+    ink.putImageData(pixels, 0, 0);
+  }
+
+  // 胶囊边带的单位偏移只随布局变化，水滴形变单独更新。
+  function buildLens() {
+    const box = sea.getBoundingClientRect(), rect = bar.getBoundingClientRect();
+    const sx = sea.width / box.width, sy = sea.height / box.height;
+    const left = Math.floor((rect.left - box.left) * sx), top = Math.floor((rect.top - box.top) * sy);
+    const w = Math.ceil((rect.right - box.left) * sx) - left;
+    const h = Math.ceil((rect.bottom - box.top) * sy) - top;
+    const r = rect.height / 2, band = Math.min(15, r * .46);
+    const cx = (rect.left - box.left) + rect.width / 2, cy = rect.top - box.top + r;
+    const half = rect.width / 2 - r;
+    const channel = () => new Float32Array(w * h);
+    const nx = channel(), ny = channel();
+    for (let y = 0; y < h; y++) {
+      const dy = (y + top + .5) / sy - cy;
+      for (let x = 0; x < w; x++) {
+        const u = (x + left + .5) / sx - cx;
+        const dx = u - clamp(u, -half, half);
+        const distance = Math.hypot(dx, dy), d = r - distance;
+        if (d < 0 || d >= band) continue;
+        const offset = (1 - d / band) ** 2 / distance;
+        nx[y * w + x] = -sx * dx * offset;
+        ny[y * w + x] = -sy * dy * offset;
+      }
+    }
+    fluid.width = w;
+    fluid.height = h;
+    const button = buttons[0].getBoundingClientRect();
+    const pitch = button.width, first = button.left - rect.left + pitch / 2;
+    return { left, top, w, h, sx, sy, pitch, first, nx, ny, field: channel(), blur: channel(),
+      relief: channel(), buffer: ctx.createImageData(w, h) };
+  }
+  function refract() {
+    const {left, top, w, h, sx, sy, nx, ny, relief, buffer} = lens;
+    const pixels = ctx.getImageData(left, top, w, h).data;
+    const out = buffer.data, stride = w * 4, scale = strength.valueAsNumber;
+    out.set(pixels);
+    // 同一像素只在原始水面取样一次，避免玻璃重叠处出现接缝。
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const i = y * w + x;
+        const dx = nx[i] + (relief[i + 1] - relief[i - 1]) * sx * sx * .78;
+        const dy = ny[i] + (relief[i + w] - relief[i - w]) * sy * sy * .78;
+        if (Math.abs(dx) + Math.abs(dy) < .0001) continue;
+        const px = clamp(x + scale * dx, 0, w - 1.001);
+        const py = clamp(y + scale * dy, 0, h - 1.001);
+        const ix = Math.floor(px), iy = Math.floor(py);
+        const fx = px - ix, fy = py - iy;
+        for (let c = 0; c < 3; c++) {
+          const a = 4 * (iy * w + ix) + c, b = a + stride;
+          const upper = pixels[a] + (pixels[a + 4] - pixels[a]) * fx;
+          const lower = pixels[b] + (pixels[b + 4] - pixels[b]) * fx;
+          out[4 * i + c] = upper + (lower - upper) * fy;
+        }
+      }
+    }
+    ctx.putImageData(buffer, left, top);
+  }
+  function render(now) {
+    const dt = lastTime === undefined ? 0 : clamp((now - lastTime) / 1000, 0, .05);
+    lastTime = now;
+    if (traveling) {
+      advance(dt);
+      paintLiquid();
+    }
+    if (moving && !quiet.matches) time += dt;
+    water(time);
+    if (enabled && !solid.matches) refract();
+    if ((moving || traveling) && !quiet.matches) animation = requestAnimationFrame(render);
+  }
+  function refresh() {
+    cancelAnimationFrame(animation);
+    lastTime = undefined;
+    if (ctx && visible && !document.hidden && lens) {
+      if (!traveling) paintLiquid();
+      render(performance.now());
+    }
+  }
+  function measure() {
+    if (!ctx) return;
+    const box = sea.getBoundingClientRect();
+    if (box.width < 2 || box.height < 2) {
+      lens = null;
+      return refresh();
+    }
+    width = box.width;
+    height = box.height;
+    const ratio = Math.min(2, devicePixelRatio);
+    sea.width = Math.round(width * ratio);
+    sea.height = Math.round(height * ratio);
+    ctx.setTransform(sea.width / width, 0, 0, sea.height / height, 0, 0);
+    lens = buildLens();
+    refresh();
+  }
+  function controls() {
+    const active = enabled && !!ctx && !solid.matches;
+    const playing = moving && !!ctx && !quiet.matches;
+    waves.disabled = !ctx || quiet.matches;
+    waves.setAttribute('aria-pressed', String(playing));
+    waves.querySelector('span').textContent = playing ? '暂停水波' : '播放水波';
+    refraction.disabled = !ctx || solid.matches;
+    refraction.setAttribute('aria-pressed', String(active));
+    strength.disabled = !active;
+    document.getElementById('amount').textContent = active ? strength.value + ' px' : '关';
+    refresh();
+  }
+  waves.onclick = () => { moving = !moving; controls(); };
+  refraction.onclick = () => { enabled = !enabled; controls(); };
+  strength.oninput = controls;
+  const resize = new ResizeObserver(measure);
+  resize.observe(sea);
+  resize.observe(bar);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(sea);
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('resize', measure);
+
+  buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+  slow.onclick = () => slow.setAttribute('aria-pressed', String(slow.getAttribute('aria-pressed') !== 'true'));
+
+  let point = null, frame = 0;
+  function clearLight() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    point = null;
+    light.classList.remove('on', 'down');
+  }
+  function draw() {
+    frame = 0;
+    const bounds = bar.getBoundingClientRect();
+    const x = point.clientX - bounds.left, y = point.clientY - bounds.top;
+    // 触摸隐式捕获时也检测胶囊两端的圆弧。
+    const r = bounds.height / 2;
+    const dx = Math.max(r - x, x - bounds.width + r, 0);
+    if (dx ** 2 + (y - r) ** 2 > r ** 2) return clearLight();
+    light.style.setProperty('--x', x / bounds.width * 100 + '%');
+    light.style.setProperty('--y', y / bounds.height * 100 + '%');
+    light.classList.add('on');
+    light.classList.toggle('down', Boolean(point.buttons & 1));
+  }
+  function track(event) {
+    if (quiet.matches || !event.isPrimary) return;
+    const mouse = event.pointerType === 'mouse';
+    const current = point?.pointerId === event.pointerId;
+    if (point && !current && point.pointerType !== 'mouse') return;
+    if (!current && !mouse && event.type !== 'pointerdown') return;
+    if (event.type === 'pointerup' && !mouse) return clearLight();
+    point = event;
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  for (const type of ['pointerenter', 'pointermove', 'pointerdown', 'pointerup']) {
+    bar.addEventListener(type, track);
+  }
+  for (const type of ['pointerleave', 'pointercancel', 'lostpointercapture']) {
+    bar.addEventListener(type, event => { if (event.pointerId === point?.pointerId) clearLight(); });
+  }
+  for (const type of ['blur', 'pagehide', 'resize']) window.addEventListener(type, clearLight);
+  document.addEventListener('visibilitychange', clearLight);
+  function preferences() {
+    clearLight();
+    slow.disabled = quiet.matches || !ctx || !ink;
+    if (slow.disabled) settle();
+    if (lens && quiet.matches) lens.relief.fill(0);
+    controls();
+    document.getElementById('hint').textContent = !ctx ? '当前浏览器无法绘制水波，已使用透明背板。' :
+      solid.matches ? '已使用实色背板，点按或用键盘切换栏目。' :
+      quiet.matches ? '已停用动态效果，可切换背景折射查看静态对比。' :
+      '滑过底栏看光晕，点按相邻栏目看水滴融合。开启慢放可观察液桥断开。';
+  }
+  quiet.addEventListener('change', preferences);
+  solid.addEventListener('change', preferences);
+  preferences();
+</script>
+</html>

@@ -1,6 +1,6 @@
 # xskills
 
-> 面向智能体的技能与提示词集合，包含 34 个可安装技能（通用 13 个、AI 漫剧 19 个、AI 音乐 2 个），另有 1 个内部技能模板。
+> 面向智能体的技能与提示词集合，包含 35 个可安装技能（通用 14 个、AI 漫剧 19 个、AI 音乐 2 个），另有 1 个内部技能模板。
 
 通过 `npx skills` 安装所需技能，从对应的 `SKILL.md` 进入工作流程。`prompts/` 中的提示词可直接复制使用。
 
@@ -17,14 +17,15 @@
 
 - [api-docs Skill 入口](skills/api-docs/SKILL.md): API 文档技能的使用场景与工作流索引
 - [prd-creator Skill 入口](skills/prd-creator/SKILL.md): PRD / 需求文档技能的使用场景与工作流索引
-- [liquid-glass-ui Skill 入口](skills/liquid-glass-ui/SKILL.md) 设计、实现、重构和审查 Web、桌面与移动应用的液态玻璃 UI/UX
+- [liquid-glass-ui Skill 入口](skills/liquid-glass-ui/SKILL.md) Apple 的 Liquid Glass 定义与 Web、桌面、移动应用的液态玻璃 UI/UX 设计、实现、重构和审查
 - [visual-style-dna Skill 入口](skills/visual-style-dna/SKILL.md): 从参考图提取七层视觉风格 DNA，编写可迁移到新主题的提示词
 - [agnes-image Skill 入口](skills/agnes-image/SKILL.md): Agnes Image 2.1 Flash 文生图 / 图生图技能的用法与约束
 - [agnes-video Skill 入口](skills/agnes-video/SKILL.md): Agnes-Video-V2.0 文生 / 图生 / 多图 / 关键帧视频技能（异步任务式）的用法与约束
 - [jelly-cut-reveal Skill 入口](skills/jelly-cut-reveal/SKILL.md) 单图生成 30 秒 4K 果冻切分显像 MP4，默认直接出片，按需预览
 - [wechat-red-packet-cover Skill 入口](skills/wechat-red-packet-cover/SKILL.md) 创作静态、动态或双版微信红包封面，每版含封面挂件和气泡挂件
 - [dingtalk-log Skill 入口](skills/dingtalk-log/SKILL.md): 钉钉工作日志生成；口语任务润色为正式编号列表
-- [cocos-mini-game Skill 入口](skills/cocos-mini-game/SKILL.md): 按需策划、开发和发布 Cocos Creator 3.8+ 微信与抖音 2D 小游戏
+- [obsidian-memory Skill 入口](skills/obsidian-memory/SKILL.md): 跨项目记忆检索、决策记录与纠错
+- [cocos-mini-game Skill 入口](skills/cocos-mini-game/SKILL.md): 按请求策划、开发或修改 Cocos Creator 3.8+ 的 2D 小游戏，支持微信与抖音，完整流程按需启用
 - [write-wechat-articles Skill 入口](skills/write-wechat-articles/SKILL.md): 编写简洁的技术、AI 创作实践与提示词分享公众号文章，并生成可复制的 HTML 富文本预览
 - [docs-writer Skill 入口](skills/docs-writer/SKILL.md): 编写 README、部署、架构、技术栈、任务清单与数据库设计文档；基于事实，结构清晰，表达精简
 - [write-articles Skill 入口](skills/write-articles/SKILL.md): 撰写或改写文章并保存为标题.md，包含标题、URL 路由标识（slug）、正文、标签、摘要和创建时间，默认保存到 articles/
@@ -69,6 +70,7 @@
 - [API 文档编写规范](skills/api-docs/references/specification.md): 小节结构、参数表约定与禁止省略规则
 - [PRD 模板与撰稿细则](skills/prd-creator/references/template.md): PRD 结构、表述规范与输出路径建议
 - [液态玻璃材质](skills/liquid-glass-ui/references/glass-material.md) 清透背板、边缘重采样、局部反光与性能降级
+- [液态玻璃底栏综合示例](skills/liquid-glass-ui/assets/follow-light-demo.html) 实时背景折射、[跟随手指或鼠标的光晕](skills/liquid-glass-ui/references/interaction.md#跟随光效)、[水滴平移与液态融合](skills/liquid-glass-ui/references/fusion.md)，支持慢放和同帧对比
 - [液态玻璃间距规范](skills/liquid-glass-ui/references/spacing.md) 控件间距、点击区域、工具栏宽度计算与拥挤布局复验
 - [液态玻璃平台适配](skills/liquid-glass-ui/references/web.md) Web 实现、[桌面应用](skills/liquid-glass-ui/references/desktop.md)窗口与输入、[移动应用](skills/liquid-glass-ui/references/mobile.md)安全区与手势
 - [液态玻璃验收](skills/liquid-glass-ui/references/accessibility.md) 合成对比度、焦点、触控区域与辅助功能偏好
@@ -83,6 +85,8 @@
 - [AI 小游戏开发流程](skills/cocos-mini-game/references/ai-production.md): 九阶段路线、立项卡、变现优先级、首关交付与多关复用
 - [小游戏技术选型](skills/cocos-mini-game/references/tech-stack.md): 版本核对、原型迁移、运行时与工具链取舍
 - [小游戏官方资料索引](skills/cocos-mini-game/references/official-docs.md): 按任务查阅 Creator、微信、抖音原文并标注适用条件
+- [Obsidian 首次使用](skills/obsidian-memory/references/vault.md): 新库初始化、推荐目录、已有库适配与笔记模板
+- [Obsidian 记忆整理](skills/obsidian-memory/references/review.md): 每日增量整理与每周复盘
 - [小游戏趋势调研](skills/cocos-mini-game/references/trend-research.md): 时效、来源层级、事实/推断区分与调研输出结构
 - [小游戏玩法提案](skills/cocos-mini-game/references/game-concept.md): 主题到 2–3 个候选玩法的评分、输出与用户选择门槛
 - [小游戏项目准备与合规](skills/cocos-mini-game/references/project-readiness-and-compliance.md): 双端账号、工具、当前规则、授权与秘密管理检查

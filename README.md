@@ -7,7 +7,7 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Spec-6366F1?style=for-the-badge&logo=openai&logoColor=white)](https://agentskills.io)
 [![Skills CLI](https://img.shields.io/badge/CLI-npx%20skills-0EA5E9?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/skills)
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-34-F59E0B?style=for-the-badge)](./skills/)
+[![Skills](https://img.shields.io/badge/Skills-35-F59E0B?style=for-the-badge)](./skills/)
 [![llms.txt](https://img.shields.io/badge/llms.txt-Navigation-64748B?style=for-the-badge)](./llms.txt)
 [![Validate Skills](https://img.shields.io/github/actions/workflow/status/xiongxianzhu/xskills/validate-skills.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Validate%20Skills)](https://github.com/xiongxianzhu/xskills/actions/workflows/validate-skills.yml)
 [![Stars](https://img.shields.io/github/stars/xiongxianzhu/xskills?style=for-the-badge&logo=github&label=Stars&color=181717)](https://github.com/xiongxianzhu/xskills/stargazers)
@@ -33,13 +33,13 @@ npx skills list -g
 
 ## 本仓库技能
 
-以下是 13 个通用技能。AI 漫剧和 AI 音乐技能见下方分类索引。
+以下是 14 个通用技能。AI 漫剧和 AI 音乐技能见下方分类索引。
 
 | 技能 | 说明 | 文档 |
 | --- | --- | --- |
 | [`api-docs`](./skills/api-docs/SKILL.md) | 按规范编写 API 文档 | [规范](./skills/api-docs/references/specification.md) |
 | [`prd-creator`](./skills/prd-creator/SKILL.md) | 编写 PRD / 需求文档 | [模板](./skills/prd-creator/references/template.md) |
-| [`liquid-glass-ui`](./skills/liquid-glass-ui/SKILL.md) | 设计、实现、重构与审查跨平台液态玻璃 UI/UX | [间距规范](./skills/liquid-glass-ui/references/spacing.md) · [Web](./skills/liquid-glass-ui/references/web.md) · [桌面](./skills/liquid-glass-ui/references/desktop.md) · [移动](./skills/liquid-glass-ui/references/mobile.md) |
+| [`liquid-glass-ui`](./skills/liquid-glass-ui/SKILL.md) | 设计、实现、重构与审查跨平台液态玻璃 UI/UX | [底栏综合示例](./skills/liquid-glass-ui/assets/follow-light-demo.html) · [间距规范](./skills/liquid-glass-ui/references/spacing.md) · [Web](./skills/liquid-glass-ui/references/web.md) · [桌面](./skills/liquid-glass-ui/references/desktop.md) · [移动](./skills/liquid-glass-ui/references/mobile.md) |
 | [`visual-style-dna`](./skills/visual-style-dna/SKILL.md) | 从参考图提取七层视觉风格 DNA，复用于新主题的提示词 | [风格 JSON 示例](./skills/visual-style-dna/references/style.json) |
 | [`agnes-image`](./skills/agnes-image/SKILL.md) | Agnes Image 文生图 / 图生图 | [API](./skills/agnes-image/references/api.md) |
 | [`agnes-video`](./skills/agnes-video/SKILL.md) | Agnes Video 文生 / 图生 / 关键帧 | [API](./skills/agnes-video/references/api.md) |
@@ -47,6 +47,7 @@ npx skills list -g
 | [`wechat-red-packet-cover`](./skills/wechat-red-packet-cover/SKILL.md) | 创作静态、动态或双版微信红包封面，每版含封面挂件和气泡挂件 | [制作规范](./skills/wechat-red-packet-cover/references/specifications.md) · [文件检查](./skills/wechat-red-packet-cover/references/preflight.md) |
 | [`dingtalk-log`](./skills/dingtalk-log/SKILL.md) | 口语任务润色为钉钉工作日志 | [说明](./skills/dingtalk-log/references/usage.md) |
 | [`cocos-mini-game`](./skills/cocos-mini-game/SKILL.md) | 用 Cocos Creator 开发微信、抖音小游戏，涵盖技术选型、首关试玩、商用音效检索、广告与验包发布 | [AI 开发流程](./skills/cocos-mini-game/references/ai-production.md) · [官方资料](./skills/cocos-mini-game/references/official-docs.md) |
+| [`obsidian-memory`](./skills/obsidian-memory/SKILL.md) | 检索与维护 Obsidian 跨项目长期记忆 | [目录与模板](./skills/obsidian-memory/references/vault.md)、[整理流程](./skills/obsidian-memory/references/review.md) |
 | [`write-wechat-articles`](./skills/write-wechat-articles/SKILL.md) | 编写技术与 AI 创作实践公众号文章，内置 6 款阅读主题与 HTML 富文本预览 | [排版](./skills/write-wechat-articles/references/wechat-formatting.md)、[主题](./skills/write-wechat-articles/references/themes.md) |
 | [`docs-writer`](./skills/docs-writer/SKILL.md) | 编写 README、部署、架构、技术栈、任务清单与数据库设计文档；基于事实，结构清晰，表达精简 | [结构规范](./skills/docs-writer/references/templates.md) · [写作规范](./skills/docs-writer/references/style-guide.md) |
 | [`write-articles`](./skills/write-articles/SKILL.md) | 撰写或改写文章，保存为 `标题.md`，包含标题、URL 路由标识（slug）、正文、标签、摘要和创建时间 | 默认保存到 `articles/`，使用 YAML 元数据与 Markdown 正文 |
@@ -115,6 +116,7 @@ npx skills add xiongxianzhu/xskills --skill agnes-video -g -y
 npx skills add xiongxianzhu/xskills --skill jelly-cut-reveal -g -y
 npx skills add xiongxianzhu/xskills --skill wechat-red-packet-cover -g -y
 npx skills add xiongxianzhu/xskills --skill dingtalk-log -g -y
+npx skills add xiongxianzhu/xskills --skill obsidian-memory -g -y
 npx skills add xiongxianzhu/xskills --skill cocos-mini-game -g -y
 npx skills add xiongxianzhu/xskills --skill write-wechat-articles -g -y
 npx skills add xiongxianzhu/xskills --skill docs-writer -g -y
