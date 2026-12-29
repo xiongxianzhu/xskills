@@ -92,27 +92,15 @@
           <feComposite in="tint" in2="mask" operator="in" result="body"/>
           <feFlood flood-color="#17ddd7" flood-opacity=".29" result="aqua"/>
           <feComposite in="aqua" in2="liquid" operator="in" result="glow"/>
-          <feOffset in="liquid" dx="1.4" dy="2" result="under"/>
-          <feComposite in="liquid" in2="under" operator="out" result="cap"/>
-          <feFlood flood-color="#bffffc" flood-opacity=".48" result="reflect"/>
-          <feComposite in="reflect" in2="cap" operator="in" result="shine"/>
-          <feSpecularLighting in="bulge" surfaceScale="5" specularConstant=".80" specularExponent="35" lighting-color="#efffff" result="spark">
-            <feDistantLight azimuth="238" elevation="42"/>
-          </feSpecularLighting>
-          <feComposite in="spark" in2="liquid" operator="in" result="glint"/>
+          <!-- 只在共享外轮廓的左上方取一段高光，内部水滴不重复绘制。 -->
           <feOffset in="mask" dx="1" dy="1.6" result="shift"/>
           <feComposite in="mask" in2="shift" operator="out" result="lit"/>
-          <feFlood flood-color="#ffffff" flood-opacity=".96" result="white"/>
+          <feFlood x="270" y="216" width="56" height="28" flood-color="#ffffff" flood-opacity=".96" result="white"/>
           <feComposite in="white" in2="lit" operator="in" result="light"/>
-          <feMorphology in="mask" operator="erode" radius="1" result="core"/>
-          <feComposite in="mask" in2="core" operator="out" result="edge"/>
-          <feFlood flood-color="#d9faff" flood-opacity=".45" result="pale"/>
-          <feComposite in="pale" in2="edge" operator="in" result="rim"/>
           <feOffset in="shell" dy="5" result="shadow"/>
           <feMerge>
             <feMergeNode in="shadow"/><feMergeNode in="glass"/><feMergeNode in="body"/>
-            <feMergeNode in="glow"/><feMergeNode in="shine"/><feMergeNode in="glint"/>
-            <feMergeNode in="rim"/><feMergeNode in="light"/>
+            <feMergeNode in="glow"/><feMergeNode in="light"/>
           </feMerge>
         </filter>
       </defs>
@@ -200,13 +188,13 @@
     const pitch = pill ? 136 : 96;
     const cx = 184 + (pos - .5) * pitch;
     const half = pill ? 55 : 36, radius = pill ? 29 : 36;
-    // 两侧端点连续变化。滞后量过零时先恢复对称，再朝反向拉长。
-    const lag = clamp((pos - tail) * pitch, -32, 32);
-    const left = Math.max(0, lag), right = Math.max(0, -lag);
+    // 平滑限制拖尾长度，避免拉伸到上限时停顿。平方让折返过零时两侧斜率都为零。
+    const flow = Math.tanh((pos - tail) * pitch / 22);
+    const left = 32 * Math.max(0, flow) ** 2, right = 32 * Math.max(0, -flow) ** 2;
     const a = cx - half - left * 1.25 - right * .3;
     const b = cx + half + right * 1.25 + left * .3;
     const h = radius * (2 * half) / (b - a);
-    const flat = (half - radius) * (1 - .75 * Math.abs(lag)/32);
+    const flat = (half - radius) * (1 - .75 * flow * flow);
     const topL = cx - flat, topR = cx + flat;
     const dxL = .5523 * (topL - a), dxR = .5523 * (b - topR);
     const dyL = .5523 * h * (1 - .92 * left/32);
