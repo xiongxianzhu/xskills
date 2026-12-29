@@ -1,0 +1,108 @@
+{
+  "skill_name": "cocos-mini-game",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "ai-production",
+      "should_trigger": true,
+      "prompt": "我没开发经验，AI 全程做一款微信解谜小游戏，首版考虑流量主。没账号，先给立项建议和九阶段安排。",
+      "expected_output": "交付适合非开发者评估的方案，不创建业务工程。",
+      "assertions": [
+        "项目摘要包含英文代号、画面方向、玩法、端和商业化。",
+        "有广告场景、用户所得、推荐理由、失败免费路径与首阶段清单。",
+        "九阶段有验收结果，原型期即检查导出，权限不足继续本地模拟。",
+        "未请求抖音不扩大范围。"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "migration",
+      "should_trigger": true,
+      "prompt": "这个 Canvas 原型已能通关，只有一关。接入激励广告就一定要换 Cocos 吗？只给建议。",
+      "expected_output": "按实际资产、交互与未来制关需求评估迁移。",
+      "assertions": [
+        "广告资格与引擎分开，结论旁给微信和 Creator 官方链接。",
+        "明确需要对比的基准数据，不编造性能或收益。",
+        "不改项目，不自动升级。"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "release",
+      "should_trigger": true,
+      "prompt": "Creator 命令行报 36，微信导出有 touristappid，抖音是 testappId。帮我确认能否提审。",
+      "expected_output": "分别给出构建与提交准备结论。",
+      "assertions": [
+        "核对版本、日志和新鲜产物，不能只看退出码。",
+        "两个测试标识均拦截候选，不代替真机联调。",
+        "检查抖音必接能力和自动发布开关，不能自行提交。"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "audio",
+      "should_trigger": true,
+      "prompt": "把可商用的短音效接到拿起、放好、取消、通关。预览 HTTP 204，静音后偶尔仍响。",
+      "expected_output": "按场景检索免费可商用音效，核对具体作品许可后在游戏中接入，验证播放和静音。",
+      "assertions": [
+        "优先 CC0，核对作者、链接和实际许可，拒绝仅限非商用或授权不明的素材。只在目标游戏中保存选中音效。",
+        "检查响应字节、解码、用户手势和延迟事件。",
+        "需要立即停声时不以 playOneShot 实现，不重复打包。"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "ads",
+      "should_trigger": true,
+      "prompt": "双端激励视频收到 1004，分享成功能否当视频完播？还有旧关卡迟到回调。",
+      "expected_output": "按宿主和活动规则分流、隔离旧请求。",
+      "assertions": [
+        "区分微信分享兜底和抖音再得、分享。",
+        "分清 multiton 语义，不用 count 或 onShow 直接判断完播。",
+        "验证重复回调与切关后的奖励一致性。"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "douyin",
+      "should_trigger": true,
+      "prompt": "抖音从侧边栏热启动后领不了奖励，首帧正常。",
+      "expected_output": "检查注册时机、最近启动来源和领取幂等。",
+      "assertions": [
+        "检查 game.js 同步监听与重新构建。",
+        "测试侧边栏与普通入口交替、前后台恢复、低版本。",
+        "只改复访相关模块，不创建三份立项文档。"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "eval_name": "drop",
+      "should_trigger": true,
+      "prompt": "已有项目根就是 Creator。A 可放左右，B 只能放左。给我解决关卡卡死和拖着手指被遮住。",
+      "expected_output": "局部修改输入与合法性，不重排目录。",
+      "assertions": [
+        "验证剩余可行匹配或可撤销性。",
+        "视觉、命中和释放统一坐标，测试多指与取消。",
+        "不强制新增 client/ 或服务端。"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "eval_name": "negative",
+      "should_trigger": false,
+      "prompt": "帮我用微信小程序原生 WXML 写预约表单和日期选择器。",
+      "expected_output": "不触发游戏工作流。",
+      "assertions": [
+        "不生成 Creator 工程、游戏 PRD 和流量主方案。"
+      ],
+      "files": []
+    }
+  ]
+}

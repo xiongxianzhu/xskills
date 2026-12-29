@@ -15,7 +15,7 @@
 建议入口：
 
 - [Cocos Creator 3.8 多平台发布](https://docs.cocos.com/creator/3.8/manual/en/editor/publish/)
-- [抖音小游戏入门指南](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/)
+- [抖音小游戏必接能力](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/minigame/essential-skills)
 - [微信小游戏开发文档](https://developers.weixin.qq.com/minigame/dev/guide/)
 - [DataEye 媒体与报告](https://www.dataeye.com/media-center.html?type=YEAR)
 
@@ -36,7 +36,7 @@
 ## 调研范围
 - 查询日期：
 - 数据周期：
-- 平台：微信小游戏、抖音小游戏
+- 平台与目标宿主：按本次范围填写
 
 ## 可核验发现
 | 发现 | 数据周期 | 来源 | 对本主题的影响 |

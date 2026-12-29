@@ -46,7 +46,7 @@ npx skills list -g
 | [`jelly-cut-reveal`](./skills/jelly-cut-reveal/SKILL.md) | 单图生成 4K 果冻切分显像视频，内置同步切菜声，支持关键帧预览 | [运行说明](./skills/jelly-cut-reveal/references/runtime.md) |
 | [`wechat-red-packet-cover`](./skills/wechat-red-packet-cover/SKILL.md) | 创作静态、动态或双版微信红包封面，每版含封面挂件和气泡挂件 | [制作规范](./skills/wechat-red-packet-cover/references/specifications.md) · [文件检查](./skills/wechat-red-packet-cover/references/preflight.md) |
 | [`dingtalk-log`](./skills/dingtalk-log/SKILL.md) | 口语任务润色为钉钉工作日志 | [说明](./skills/dingtalk-log/references/usage.md) |
-| [`cocos-mini-game`](./skills/cocos-mini-game/SKILL.md) | 按请求策划、开发或修改 Cocos Creator 2D 小游戏，支持微信与抖音，完整流程按需启用 | [PRD 模板](./skills/cocos-mini-game/references/prd-template.md) |
+| [`cocos-mini-game`](./skills/cocos-mini-game/SKILL.md) | 用 Cocos Creator 开发微信、抖音小游戏，涵盖技术选型、首关试玩、商用音效检索、广告与验包发布 | [AI 开发流程](./skills/cocos-mini-game/references/ai-production.md) · [官方资料](./skills/cocos-mini-game/references/official-docs.md) |
 | [`write-wechat-articles`](./skills/write-wechat-articles/SKILL.md) | 编写技术与 AI 创作实践公众号文章，内置 6 款阅读主题与 HTML 富文本预览 | [排版](./skills/write-wechat-articles/references/wechat-formatting.md)、[主题](./skills/write-wechat-articles/references/themes.md) |
 | [`docs-writer`](./skills/docs-writer/SKILL.md) | 编写 README、部署、架构、技术栈、任务清单与数据库设计文档；基于事实，结构清晰，表达精简 | [结构规范](./skills/docs-writer/references/templates.md) · [写作规范](./skills/docs-writer/references/style-guide.md) |
 | [`write-articles`](./skills/write-articles/SKILL.md) | 撰写或改写文章，保存为 `标题.md`，包含标题、URL 路由标识（slug）、正文、标签、摘要和创建时间 | 默认保存到 `articles/`，使用 YAML 元数据与 Markdown 正文 |

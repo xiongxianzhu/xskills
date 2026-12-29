@@ -1,129 +1,37 @@
 ---
 name: cocos-mini-game
-description: 策划、开发或修改 Cocos Creator 3.8+ 的 2D 微信与抖音小游戏。按请求处理玩法、PRD、广告接入或具体开发任务；仅在用户要求完整新项目时推进全流程。
-compatibility: 需要可读写的项目工作区；趋势、平台规则和合规检查需要联网；实际构建需要 Cocos Creator 3.8+ 及对应平台开发者工具。
+description: 用 Cocos Creator 3.8+ 与 TypeScript 策划、开发、迁移和发布 2D 微信或抖音小游戏。适用于 AI 全程开发、技术选型、首关试玩、触控与音效打磨、分包性能、流量主激励广告、真机排错和提审准备。已有项目按需修改，普通小程序页面和纯 Web 业务不适用。
 ---
 
-# Cocos Creator 双端小游戏开发
+# Cocos Creator 微信与抖音小游戏
 
-完整新项目从玩法决策和必要文档推进到实施，默认面向 2D IAA 小游戏；局部任务从相关阶段进入。目标平台与功能以用户请求为准，不自动追加双端、广告或发布工作。
+先锁定用户要的结果、目标平台和现有工程。只做已请求的阶段。全程委托时由 AI 推进策划、素材、代码、测试与交付，让用户把时间用在创意、试玩和验收上。既有决定直接沿用。
 
-## 核心原则
+策划与评审可只读。核对版本、政策和 SDK 需联网，构建需匹配版 Creator，平台联调需对应工具和设备。可选的本地验包脚本使用 Python 3.10+ 标准库。
 
-- 复用已有玩法决策、PRD 与授权；仅在方向或范围尚需用户决策时暂停相关工作。
-- 公共玩法代码不直接调用 `wx` 或 `tt`，所有平台能力经过统一适配层。
-- 只实现用户已授权的范围，不预建商城、复杂社交、实时对战或大型后端。
-- 平台政策、API、包体限制和审核规则具有时效性，执行时查询当前官方资料并记录日期。
-- 缺少工具、账号、App ID 或真机条件时如实记录阻塞，不声称已经验证。
-- 图片可调用当前环境可用的生成工具；音效和 BGM 只交付专业平台生成提示词。
+## 从任务进入
 
-## 工作流
+| 当前请求 | 先读 | 交付边界 |
+| --- | --- | --- |
+| 只有主题、想找方向 | [趋势调研](references/trend-research.md)、[玩法提案](references/game-concept.md) | 2–3 个有实质区别的方案、证据、风险和一项推荐。玩法已定则跳过 |
+| 新游戏、AI 全程开发、第一阶段计划 | [九阶段 AI 开发流程与立项模板](references/ai-production.md)、[技术选型](references/tech-stack.md) | 先给项目摘要、商业化取舍、首阶段清单。只要方案就停在方案 |
+| 评估引擎、迁移 Canvas、升级工具链 | [技术选型](references/tech-stack.md)、[工程结构](references/project-structure.md) | 先核对原型和依赖，比较同一段玩法。只问选型不改代码 |
+| PRD、进度、任务拆解 | [PRD 模板](references/prd-template.md)、[项目计划](references/project-planning.md)、[准备度](references/project-readiness-and-compliance.md) | 完整项目在 `docs/game/` 维护 PRD、progress、tasks 三份 Markdown。局部任务只更新受影响记录 |
+| 关卡、触控、动画、内存、黑屏 | [Cocos 实战](references/cocos-architecture.md)、[构建排错](references/build-and-validation.md) | 先复现，改动后在相同条件回归 |
+| 美术、免费商用音效、静音、声音丢失 | [素材与音频](references/assets-and-audio.md) | 按场景检索免费商用音效，逐项核验许可。只推荐时提供作品链接，接入时再验证播放与静音 |
+| SDK、复访、广告、服务端 | [平台适配](references/platform-adapter.md)，按需读 [IAA](references/iaa-ads.md)、[后端](references/backend-and-data.md) | 按目标实现，区分模拟与真实能力 |
+| 构建、真机、上传、审核或发布 | [构建验证](references/build-and-validation.md)、[发布与运营](references/release-and-operations.md) | 交付可复现的目标包和分阶段证据，仅执行已授权的外部操作 |
 
-### 阶段 0：识别输入与项目
+涉及平台时再读 [微信](references/wechat-mini-game.md) 或 [抖音](references/douyin-mini-game.md)。用户说“小程序游戏”时检查实际应用类型、入口文件和后台类目。`game.js`、`game.json` 与小游戏 API 是线索，不能只凭 Canvas 判定。只做单端时不强加另一端。
 
-1. 提取用户给出的主题、目标平台、引擎版本和已有项目路径。
-2. 用户说“微信小程序游戏”时，按 [references/project-readiness-and-compliance.md](references/project-readiness-and-compliance.md) 判断其目标是否实际为微信小游戏。
-3. 只读检查现有项目结构、Cocos 版本、未提交修改和可用工具。保留用户已有改动。
-4. 新项目完整阅读 [references/project-structure.md](references/project-structure.md)，默认使用单仓库：`client/` 承载完整 Cocos 项目，`docs/game/` 承载文档，可选目录按启用条件创建。
-5. 新项目默认以 Cocos Creator 3.8+、TypeScript、2D 为基线；已指定平台只实现该平台，平台不明确且影响实施时再询问。
-6. 按任务选择入口：仅策划或 PRD 请求交付对应文档后结束；玩法已明确时跳过阶段 1；现有项目局部修改直接进入相关实施阶段，仅更新受影响的文档与检查，不补造三份项目文档。
-7. 用户已要求直接开发或批准现有方案时，继续完成授权范围，不重复请求玩法或文档审批。参考文件仅在对应阶段需要时读取，已读且未变化的内容不重读。
+## 开发顺序
 
-### 阶段 1：联网调研与玩法提案
+1. **检查现状。** 读取项目说明、未提交改动、精确引擎版本、目录、启动场景、锁文件与工具。先复现现有玩法。保留用户改动、资源 UUID 和原版可玩入口。新项目按[目录规范](references/project-structure.md)选根目录。
+2. **核对依据。** 通过[官方资料索引](references/official-docs.md)打开对应原文。涉及时效性的建议，在结论旁附官方链接、适用版本或宿主和核对日期。把实测、文档规定与建议分开。打不开就标明待核验。
+3. **只确认会改变结果的事项。** 已有授权就继续。缺少 AppID、广告位或设备时并行做离线玩法、测试和可识别的开发模拟。外部上传、提审、付费、发布、修改线上配置各按授权范围执行。账号扫码与身份核验由用户完成。
+4. **先跑通一局。** 从启动到真实输入、结算、重玩、恢复。对已确认的商业化从首阶段设计奖励和失败路径。验证首关后用第二关检验复用，再扩内容。不要为未来功能预建空模块。
+5. **用结果驱动下一步。** 按任务实施、检验、记录、继续。完整项目同步 `docs/game/PRD.md`、`progress.md` 和 `tasks.md`。发现阻塞就标明恢复条件，推进不依赖它的工作。只在需求和风险确实变化时重新决策。
 
-1. 完整阅读：
-   - [references/trend-research.md](references/trend-research.md)
-   - [references/game-concept.md](references/game-concept.md)
-2. 联网查询最近 6–12 个月的榜单、行业报告、代表产品和平台动向。
-3. 区分来源事实与推断，不能把旧数据包装成当前趋势。
-4. 根据主题给出 2–3 个玩法方向，包含核心循环、用户、IAA 广告点、成本、风险和推荐理由。
-5. 明确推荐一个方向，同时保留其他方案的适用条件。
+## 交付
 
-**方向决策：仅在玩法尚未确定且用户未授权自行选择时，请用户选择；只暂停依赖玩法的正式 PRD、代码与素材工作。**
-
-### 阶段 2：项目准备与文档
-
-用户选定玩法后，完整阅读：
-
-- [references/project-readiness-and-compliance.md](references/project-readiness-and-compliance.md)
-- [references/project-structure.md](references/project-structure.md)
-- [references/prd-template.md](references/prd-template.md)
-- [references/project-planning.md](references/project-planning.md)
-- 需要后端判断时读取 [references/backend-and-data.md](references/backend-and-data.md)
-
-在目标游戏项目创建或更新：
-
-```text
-docs/game/
-├── PRD.md
-├── progress.md
-└── tasks.md
-```
-
-PRD 必须包含技术栈和按标准裁剪后的目标项目目录树。三份文档使用一致的功能名称、路径、范围与完成条件，不为未批准能力预建 `server/`、`shared/`、`tools/` 或资源分包目录。
-
-**范围决策：文档仅整理已有授权时直接实施；存在影响范围或成本的未决事项时，只确认这些事项，不要求重复批准三份文档。**
-
-### 阶段 3：实施核心游戏
-
-实施范围已明确并获授权后：
-
-1. 完整阅读 [references/project-structure.md](references/project-structure.md) 与 [references/cocos-architecture.md](references/cocos-architecture.md)。
-2. 从 `tasks.md` 选择一个最小、无阻塞任务，标记为进行中。
-3. 实现可重复游玩的闭环：启动、进入、核心操作、成功或失败、结算、再次开始。
-4. 每完成一个任务就验证产物，并同步更新 `progress.md` 与 `tasks.md`。
-5. 实施确需偏离 PRD 的技术栈或目录结构时，先更新 PRD 并说明原因。
-
-### 阶段 4：素材与平台能力
-
-按实际任务完整阅读：
-
-- [references/assets-and-audio.md](references/assets-and-audio.md)
-- [references/platform-adapter.md](references/platform-adapter.md)
-- [references/wechat-mini-game.md](references/wechat-mini-game.md)
-- [references/douyin-mini-game.md](references/douyin-mini-game.md)
-- [references/iaa-ads.md](references/iaa-ads.md)
-
-先建立编辑器模拟实现，再实现目标平台适配；单平台请求不增加另一平台。模拟结果必须可识别，不能伪装成真实登录、分享或广告成功。
-
-### 阶段 5：构建、验收与交付
-
-1. 完整阅读：
-   - [references/build-and-validation.md](references/build-and-validation.md)
-   - [references/release-and-operations.md](references/release-and-operations.md)
-2. 新项目先验证 Web Mobile 核心玩法，再验证目标平台构建；局部修改只验证受影响行为与构建。
-3. 平台 SDK 能力必须在对应开发者工具或真机验收。
-4. 记录已通过、未通过、未执行和受阻项，不混用状态。
-5. 最终确保 PRD、进度、任务和实际项目一致。
-
-## 任务循环
-
-每次只推进一个可验证任务：
-
-```text
-领取任务 → 标记进行中 → 实施 → 验证 → 回写结果 → 领取下一项
-```
-
-验证失败时保留具体错误并修复；同一外部阻塞重复出现时停止重试，记录恢复条件并继续处理不依赖该条件的任务。
-
-## 范围变更
-
-以下能力不在当前授权范围内时，先说明影响并取得用户确认；用户已明确要求时不重复确认，实际外部操作仍遵守其授权边界：
-
-- 支付、内购或混合变现。
-- 好友排行榜、开放数据域或复杂社交。
-- 实时联网、跨设备云存档、服务端权威奖励或运营后台。
-- 3D 玩法或重度物理。
-- 自动发布、提审或操作线上账号。
-
-## 交付摘要
-
-最终报告应包含：
-
-- 选定玩法与核心闭环。
-- PRD、进度和任务文档路径。
-- 主要代码与素材路径。
-- 本次涉及的 Web Mobile 或目标平台验证状态。
-- 外部阻塞与最短人工操作步骤。
-- 音效和 BGM 提示词清单路径。
-- 发布前仍需用户完成的账号、合规和真机事项。
+先给可用结果和最短试玩方法，再报变更位置、复现步骤和已知限制。证据按 **逻辑测试 → 可玩构建 → 平台工具 → 真机 → 上传 → 过审 → 上线** 分层，分别写通过、失败、未执行或受阻。概念图不能当运行截图，模拟广告不能当真实收益，构建成功不能当上线。

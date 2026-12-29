@@ -24,7 +24,7 @@
 - [jelly-cut-reveal Skill 入口](skills/jelly-cut-reveal/SKILL.md) 单图生成 30 秒 4K 果冻切分显像 MP4，默认直接出片，按需预览
 - [wechat-red-packet-cover Skill 入口](skills/wechat-red-packet-cover/SKILL.md) 创作静态、动态或双版微信红包封面，每版含封面挂件和气泡挂件
 - [dingtalk-log Skill 入口](skills/dingtalk-log/SKILL.md): 钉钉工作日志生成；口语任务润色为正式编号列表
-- [cocos-mini-game Skill 入口](skills/cocos-mini-game/SKILL.md): 按请求策划、开发或修改 Cocos Creator 3.8+ 的 2D 小游戏，支持微信与抖音，完整流程按需启用
+- [cocos-mini-game Skill 入口](skills/cocos-mini-game/SKILL.md): 按需策划、开发和发布 Cocos Creator 3.8+ 微信与抖音 2D 小游戏
 - [write-wechat-articles Skill 入口](skills/write-wechat-articles/SKILL.md): 编写简洁的技术、AI 创作实践与提示词分享公众号文章，并生成可复制的 HTML 富文本预览
 - [docs-writer Skill 入口](skills/docs-writer/SKILL.md): 编写 README、部署、架构、技术栈、任务清单与数据库设计文档；基于事实，结构清晰，表达精简
 - [write-articles Skill 入口](skills/write-articles/SKILL.md): 撰写或改写文章并保存为标题.md，包含标题、URL 路由标识（slug）、正文、标签、摘要和创建时间，默认保存到 articles/
@@ -80,6 +80,9 @@
 - [微信红包封面制作规范](skills/wechat-red-packet-cover/references/specifications.md) 封面图、封面挂件与气泡挂件的上传要求、PSD 坐标和遮挡检查
 - [微信红包封面文件检查](skills/wechat-red-packet-cover/references/preflight.md) 静动态素材预检、透明禁区、码率诊断和逐帧复核
 - [dingtalk-log 使用说明](skills/dingtalk-log/references/usage.md): 适用场景、输入输出格式、示例与特殊情况
+- [AI 小游戏开发流程](skills/cocos-mini-game/references/ai-production.md): 九阶段路线、立项卡、变现优先级、首关交付与多关复用
+- [小游戏技术选型](skills/cocos-mini-game/references/tech-stack.md): 版本核对、原型迁移、运行时与工具链取舍
+- [小游戏官方资料索引](skills/cocos-mini-game/references/official-docs.md): 按任务查阅 Creator、微信、抖音原文并标注适用条件
 - [小游戏趋势调研](skills/cocos-mini-game/references/trend-research.md): 时效、来源层级、事实/推断区分与调研输出结构
 - [小游戏玩法提案](skills/cocos-mini-game/references/game-concept.md): 主题到 2–3 个候选玩法的评分、输出与用户选择门槛
 - [小游戏项目准备与合规](skills/cocos-mini-game/references/project-readiness-and-compliance.md): 双端账号、工具、当前规则、授权与秘密管理检查
@@ -92,9 +95,9 @@
 - [微信小游戏适配](skills/cocos-mini-game/references/wechat-mini-game.md): Cocos 微信构建、SDK、资源和平台验收
 - [抖音小游戏适配](skills/cocos-mini-game/references/douyin-mini-game.md): Cocos 抖音构建、运行环境、资源和平台验收
 - [小游戏 IAA 广告](skills/cocos-mini-game/references/iaa-ads.md): 激励视频状态机、奖励幂等、插屏/横幅与失败降级
-- [小游戏图片与音频](skills/cocos-mini-game/references/assets-and-audio.md): 图片生成规范、授权记录与专业音频平台提示词
-- [小游戏构建与验证](skills/cocos-mini-game/references/build-and-validation.md): Web、微信、抖音的构建顺序、测试矩阵和状态记录
-- [小游戏发布与运营](skills/cocos-mini-game/references/release-and-operations.md): 发布准备边界、首版指标与迭代循环
+- [小游戏图片与音频](skills/cocos-mini-game/references/assets-and-audio.md): 美术分层、免费商用音效来源与检索、逐项授权核验和无声排错
+- [小游戏构建与验证](skills/cocos-mini-game/references/build-and-validation.md): 命令行构建、只读验包、黑屏排错与平台回归
+- [小游戏发布与运营](skills/cocos-mini-game/references/release-and-operations.md): 上传、体验、提审、灰度上线的授权边界与运营复盘
 - [公众号文章结构](skills/write-wechat-articles/references/article-patterns.md): 教程、原理、复盘、评测、AI 创作与提示词分享的最小结构
 - [公众号自然写作](skills/write-wechat-articles/references/natural-writing.md): 专业自然的作者口吻、中文去套话、段落重写、事实保真与保护边界
 - [公众号研究规范](skills/write-wechat-articles/references/research-policy.md): 一手资料、事实状态、代码、提示词与图片核验规则
