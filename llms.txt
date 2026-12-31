@@ -43,7 +43,7 @@
 - [cover-motion-prompt Skill 入口](skills/ai-drama/cover-motion-prompt/SKILL.md): 以封面为首帧，按原图选 9:16 或 16:9，编写 15 秒固定镜头、一镜到底的中文动效提示词
 - [guofeng-beauty-portrait Skill 入口](skills/ai-drama/guofeng-beauty-portrait/SKILL.md): 国漫 CG 美女头像提示词，1:1
 - [guofeng-beauty-halfbody Skill 入口](skills/ai-drama/guofeng-beauty-halfbody/SKILL.md): 国漫 CG 美女上半身提示词，9:16
-- [cg-fashion-portrait Skill 入口](skills/ai-drama/cg-fashion-portrait/SKILL.md) 电影感 CG 女主写真提示词，以半写实 3D CG 表现成年中国女性。可指定人数，主题涵盖现代、国风、幻想和节庆，景别从贴脸特写到全身
+- [cg-fashion-portrait Skill 入口](skills/ai-drama/cg-fashion-portrait/SKILL.md) 电影感 CG 女主写真提示词，采用半写实 3D 国漫风格，默认描绘具有东亚面孔的年轻成年女性。可指定人数，主题涵盖现代、国风、幻想和节庆，景别从贴脸特写到全身
 - [guofeng-beauty-cover Skill 入口](skills/ai-drama/guofeng-beauty-cover/SKILL.md): 电影级超写实国漫 CG 美女封面提示词，固定面部超近景、默认 9:16，九个专业分项与负向提示词
 - [guofeng-beauty-turnaround Skill 入口](skills/ai-drama/guofeng-beauty-turnaround/SKILL.md): 古风美女四视图设定板提示词，16:9，8+ 种古风风格
 - [guofeng-handsome-male-turnaround Skill 入口](skills/ai-drama/guofeng-handsome-male-turnaround/SKILL.md): 古风帅气男主四视图设定板提示词，16:9
