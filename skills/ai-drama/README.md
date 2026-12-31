@@ -60,6 +60,7 @@ npx skills add xiongxianzhu/xskills --skill <技能名> -g -y
 | --- | --- |
 | [`guofeng-beauty-portrait`](./guofeng-beauty-portrait/SKILL.md) | 国漫 CG 美女头像提示词，1:1 |
 | [`guofeng-beauty-halfbody`](./guofeng-beauty-halfbody/SKILL.md) | 国漫 CG 美女上半身提示词，9:16 |
+| [`cg-fashion-portrait`](./cg-fashion-portrait/SKILL.md) | 电影感 CG 女主写真提示词，可指定人数，涵盖贴脸特写、中近景、中景和全身，随景别调整光影与造型细节。[完整示例](./cg-fashion-portrait/references/example.md) |
 | [`guofeng-beauty-cover`](./guofeng-beauty-cover/SKILL.md) | 电影级超写实国漫 CG 美女封面提示词，固定面部超近景、默认 9:16，九个专业分项与负向提示词 |
 | [`guofeng-beauty-turnaround`](./guofeng-beauty-turnaround/SKILL.md) | 古风美女四视图设定板提示词，16:9，8+ 种古风风格 |
 | [`guofeng-handsome-male-turnaround`](./guofeng-handsome-male-turnaround/SKILL.md) | 古风帅气男主四视图设定板提示词，16:9 |

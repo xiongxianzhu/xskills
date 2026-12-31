@@ -7,7 +7,7 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Spec-6366F1?style=for-the-badge&logo=openai&logoColor=white)](https://agentskills.io)
 [![Skills CLI](https://img.shields.io/badge/CLI-npx%20skills-0EA5E9?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/skills)
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-35-F59E0B?style=for-the-badge)](./skills/)
+[![Skills](https://img.shields.io/badge/Skills-36-F59E0B?style=for-the-badge)](./skills/)
 [![llms.txt](https://img.shields.io/badge/llms.txt-Navigation-64748B?style=for-the-badge)](./llms.txt)
 [![Validate Skills](https://img.shields.io/github/actions/workflow/status/xiongxianzhu/xskills/validate-skills.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Validate%20Skills)](https://github.com/xiongxianzhu/xskills/actions/workflows/validate-skills.yml)
 [![Stars](https://img.shields.io/github/stars/xiongxianzhu/xskills?style=for-the-badge&logo=github&label=Stars&color=181717)](https://github.com/xiongxianzhu/xskills/stargazers)
@@ -62,12 +62,14 @@ npx skills list -g
 
 | 分类 | 数量 | 说明 |
 | --- | --- | --- |
-| [`ai-drama`](./skills/ai-drama/README.md) | 19 | AI 漫剧全链路：选题立项 → 文案 → 分镜 → 视频提示词 → 角色设定与封面 → 成片发布 |
+| [`ai-drama`](./skills/ai-drama/README.md) | 20 | AI 漫剧全链路：选题立项 → 文案 → 分镜 → 视频提示词 → 角色设定与封面 → 成片发布 |
 | [`ai-music`](./skills/ai-music/README.md) | 2 | AI 音乐：Suno 作词与配器、MV 分镜与视频提示词 |
 
 其中 [`seedance-storyboard`](./skills/ai-drama/seedance-storyboard/SKILL.md) 面向 Seedance 2.0 及后续版本，提供导演分镜、素材绑定、时间预算、动作与跨镜连续性、独立分段提示词和局部编辑方案；按实际版本与入口适配生成限制。
 
 [`guofeng-beauty-cover`](./skills/ai-drama/guofeng-beauty-cover/SKILL.md) 编写国漫 CG 美女封面提示词，固定面部超近景，默认画幅为 9:16。[完整示例](./skills/ai-drama/guofeng-beauty-cover/references/example.md) 展示了九个分项和负向提示词。
+
+[`cg-fashion-portrait`](./skills/ai-drama/cg-fashion-portrait/SKILL.md) 编写电影感 CG 女主写真提示词，以半写实 3D CG 表现成年中国女性。可指定人数，选用现代、国风、幻想或节庆主题，从贴脸特写到全身按景别调整光影与造型细节。[完整示例](./skills/ai-drama/cg-fashion-portrait/references/example.md) 可直接复制到 GPT 生图。
 
 [`cover-motion-prompt`](./skills/ai-drama/cover-motion-prompt/SKILL.md) 根据单张封面生成 15 秒固定镜头、一镜到底的图生视频提示词，人物、衣料与环境的动作按原图编写。
 
@@ -137,6 +139,7 @@ npx skills add xiongxianzhu/xskills --skill jimeng-split-prompts -g -y
 npx skills add xiongxianzhu/xskills --skill cover-motion-prompt -g -y
 npx skills add xiongxianzhu/xskills --skill guofeng-beauty-portrait -g -y
 npx skills add xiongxianzhu/xskills --skill guofeng-beauty-halfbody -g -y
+npx skills add xiongxianzhu/xskills --skill cg-fashion-portrait -g -y
 npx skills add xiongxianzhu/xskills --skill guofeng-beauty-cover -g -y
 npx skills add xiongxianzhu/xskills --skill guofeng-beauty-turnaround -g -y
 npx skills add xiongxianzhu/xskills --skill guofeng-handsome-male-turnaround -g -y
