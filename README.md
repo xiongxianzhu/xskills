@@ -69,7 +69,7 @@ npx skills list -g
 
 [`guofeng-beauty-cover`](./skills/ai-drama/guofeng-beauty-cover/SKILL.md) 编写国漫 CG 美女封面提示词，固定面部超近景，默认画幅为 9:16。[完整示例](./skills/ai-drama/guofeng-beauty-cover/references/example.md) 展示了九个分项和负向提示词。
 
-[`cg-fashion-portrait`](./skills/ai-drama/cg-fashion-portrait/SKILL.md) 编写电影感 CG 女主写真提示词，采用半写实 3D 国漫风格，默认描绘具有东亚面孔的年轻成年女性。可指定人数，选用现代、国风、幻想或节庆主题，从贴脸特写到全身按景别调整光影与造型细节。[完整示例](./skills/ai-drama/cg-fashion-portrait/references/example.md) 可直接复制使用。
+[`cg-fashion-portrait`](./skills/ai-drama/cg-fashion-portrait/SKILL.md) 编写半写实 3D 国漫女主写真提示词，默认描绘具有东亚面孔的年轻成年女性。调用后只说“甜妹”，即可得到一组清透淡妆、抬眼浅笑的单人近景提示词。也可指定人数、主题和景别，从贴脸特写到全身按需调整光影与造型。[完整示例](./skills/ai-drama/cg-fashion-portrait/references/example.md) 可直接复制使用。
 
 [`cover-motion-prompt`](./skills/ai-drama/cover-motion-prompt/SKILL.md) 根据单张封面生成 15 秒固定镜头、一镜到底的图生视频提示词，人物、衣料与环境的动作按原图编写。
 
