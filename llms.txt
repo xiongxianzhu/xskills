@@ -25,7 +25,7 @@
 - [wechat-red-packet-cover Skill 入口](skills/wechat-red-packet-cover/SKILL.md) 创作静态、动态或双版微信红包封面，每版含封面挂件和气泡挂件
 - [dingtalk-log Skill 入口](skills/dingtalk-log/SKILL.md): 钉钉工作日志生成；口语任务润色为正式编号列表
 - [obsidian-memory Skill 入口](skills/obsidian-memory/SKILL.md): 跨项目记忆检索、决策记录与纠错
-- [cocos-mini-game Skill 入口](skills/cocos-mini-game/SKILL.md): 按请求策划、开发或修改 Cocos Creator 3.8+ 的 2D 小游戏，支持微信与抖音，完整流程按需启用
+- [cocos-mini-game Skill 入口](skills/cocos-mini-game/SKILL.md): 按请求策划、开发或修改 Cocos Creator 3.8+ 微信与抖音小游戏，含多关卡、存档、角色动作、音景与微信代码加固
 - [write-wechat-articles Skill 入口](skills/write-wechat-articles/SKILL.md): 编写简洁的技术、AI 创作实践与提示词分享公众号文章，并生成可复制的 HTML 富文本预览
 - [docs-writer Skill 入口](skills/docs-writer/SKILL.md): 编写 README、部署、架构、技术栈、任务清单与数据库设计文档；基于事实，结构清晰，表达精简
 - [write-articles Skill 入口](skills/write-articles/SKILL.md): 撰写或改写文章并保存为标题.md，包含标题、URL 路由标识（slug）、正文、标签、摘要和创建时间，默认保存到 articles/
@@ -100,7 +100,19 @@
 - [微信小游戏适配](skills/cocos-mini-game/references/wechat-mini-game.md): Cocos 微信构建、SDK、资源和平台验收
 - [抖音小游戏适配](skills/cocos-mini-game/references/douyin-mini-game.md): Cocos 抖音构建、运行环境、资源和平台验收
 - [小游戏 IAA 广告](skills/cocos-mini-game/references/iaa-ads.md): 激励视频状态机、奖励幂等、插屏/横幅与失败降级
-- [小游戏图片与音频](skills/cocos-mini-game/references/assets-and-audio.md): 美术分层、免费商用音效来源与检索、逐项授权核验和无声排错
+- [小游戏关卡与存档](skills/cocos-mini-game/references/level-design-and-saves.md) 首关体验、扩关去重、稳定 ID、提示、重玩、个人计时与收藏成就
+- [小游戏场景透视](skills/cocos-mini-game/references/scene-contact.md) 真实支撑、布料纹理、接地、遮挡与连续赛道
+- [小游戏角色与 Blender](skills/cocos-mini-game/references/blender-animation.md) 动物独立行为、步态、转身重影、桥面与图集烘焙
+- [小游戏自然动效](skills/cocos-mini-game/references/nature-motion.md) 远近云层、风与树叶、飞行轨迹、灯光和星空
+- [小游戏流水](skills/cocos-mini-game/references/water-flow.md) 河道流向、瀑布与局部水面交互
+- [小游戏天气与水面遮挡](skills/cocos-mini-game/references/weather-and-water.md) 分层降雨、山雾、礁岸浪花与船舷反光
+- [小游戏植被分层](skills/cocos-mini-game/references/foliage.md) 原画对照、独立枝叶、风动与固定支点验收
+- [小游戏水岸](skills/cocos-mini-game/references/shore-and-underwater.md) 水下折射、吃水、浮具、浪花、岸线和水生动物
+- [小游戏烟火与呼吸](skills/cocos-mini-game/references/smoke-fire-breathing.md) 火山、壁炉、锅底火焰、气泡和动物呼吸
+- [小游戏烟花](skills/cocos-mini-game/references/fireworks.md) 烟花发射、爆发、拖尾、清场与同步声音
+- [小游戏图片与音频](skills/cocos-mini-game/references/assets-and-audio.md) 美术分层、商用许可、原创音效、分场景混音及独立音量
+- [小游戏批量回归](skills/cocos-mini-game/references/scene-regression.md) 可达状态、实际操作、帧时间、视觉对照与分包交付验证
+- [微信小游戏代码加固](skills/cocos-mini-game/references/wechat-code-protection.md) 保护范围、外置配置、离线基线、授权及映射复核
 - [小游戏构建与验证](skills/cocos-mini-game/references/build-and-validation.md): 命令行构建、只读验包、黑屏排错与平台回归
 - [小游戏发布与运营](skills/cocos-mini-game/references/release-and-operations.md): 上传、体验、提审、灰度上线的授权边界与运营复盘
 - [公众号文章结构](skills/write-wechat-articles/references/article-patterns.md): 教程、原理、复盘、评测、AI 创作与提示词分享的最小结构

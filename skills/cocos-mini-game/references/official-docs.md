@@ -1,6 +1,6 @@
 # 官方资料索引
 
-本索引最近核对日期为 2026-12-29。实际接入和送审时，按任务重新打开对应原文。构建问题看匹配版本的 Creator 手册，准入、包体、广告、隐私和审核以对应**小游戏**文档及当前账号后台为准。不要用普通小程序、小游戏以外的应用类型、另一宿主或旧引擎教程补空缺。
+本索引基础资料核对于 2026-12-29，后续单独复核的条目另列日期。实际接入和送审时，按任务重新打开对应原文。构建问题看匹配版本的 Creator 手册，准入、包体、广告、隐私和审核以对应**小游戏**文档及当前账号后台为准。不要用普通小程序、小游戏以外的应用类型、另一宿主或旧引擎教程补空缺。
 
 ## 怎样给出有依据的建议
 
@@ -22,6 +22,8 @@
 
 | 任务 | 优先阅读 |
 | --- | --- |
+| 好友转发 | [小游戏转发指南](https://developers.weixin.qq.com/minigame/dev/guide/open-ability/share/share.html) · [主动拉起](https://developers.weixin.qq.com/minigame/dev/api/share/wx.shareAppMessage.html) · [自定义菜单卡片](https://developers.weixin.qq.com/minigame/dev/api/share/wx.onShareAppMessage.html) · [最近进入参数](https://developers.weixin.qq.com/minigame/dev/api/base/app/life-cycle/wx.getEnterOptionsSync.html) · [画布截图](https://developers.weixin.qq.com/minigame/dev/api/render/canvas/Canvas.toTempFilePathSync.html)。这五项核对于 2027-01-01 |
+| 本地存档与代码保护 | [本机存储](https://developers.weixin.qq.com/minigame/dev/api/storage/wx.setStorageSync.html) · [游戏深度保护插件](https://developers.weixin.qq.com/minigame/dev/devtools/codeprotect.html) · [安全指南](https://developers.weixin.qq.com/minigame/dev/guide/security/security.html)。以上三项及分包加载复核于 2027-01-01，见[加固流程](wechat-code-protection.md) |
 | 立项与发布 | [小游戏开发指南](https://developers.weixin.qq.com/minigame/dev/guide/) · [IAA 资质](https://developers.weixin.qq.com/minigame/introduction/guide/zzsh-iaa.html) · [IAA 备案](https://developers.weixin.qq.com/minigame/introduction/guide/nrjs.html) · [版本审核](https://developers.weixin.qq.com/minigame/introduction/guide/bbsh.html) |
 | 首包与资源 | [分包加载](https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html) · [网络](https://developers.weixin.qq.com/minigame/dev/guide/base-ability/network.html) · [音频](https://developers.weixin.qq.com/minigame/dev/guide/base-ability/audio.html) |
 | 用户与广告 | [隐私保护](https://developers.weixin.qq.com/minigame/dev/guide/open-ability/privacy.html) · [广告能力](https://developers.weixin.qq.com/minigame/dev/guide/open-ability/ad/ad.html) · [激励视频与分享兜底](https://developers.weixin.qq.com/minigame/dev/guide/open-ability/ad/rewarded-video-ad.html) · [关闭事件](https://developers.weixin.qq.com/minigame/dev/api/ad/RewardedVideoAd.onClose.html) |
